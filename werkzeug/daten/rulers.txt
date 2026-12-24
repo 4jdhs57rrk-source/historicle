@@ -1,0 +1,222 @@
+#pharao|Wer regierte|in Ägypten|Pharaonen|0
+Hatschepsut|-1479|-1458
+Thutmosis III.|-1457|-1425
+Echnaton|-1351|-1334|Amenophis IV
+Tutanchamun|-1332|-1323
+Ramses II.|-1279|-1213|Ramses
+Kleopatra VII.|-51|-30|Kleopatra;Cleopatra
+#rom|Wer war|römischer Kaiser|Römische Kaiser|1
+Augustus|-27|14|Octavian
+Tiberius|14|37
+Caligula|37|41
+Claudius|41|54
+Nero|54|68
+Vespasian|69|79
+Domitian|81|96
+Trajan|98|117
+Hadrian|117|138
+Antoninus Pius|138|161
+Mark Aurel|161|180|Marc Aurel;Marcus Aurelius
+Commodus|180|192
+Septimius Severus|193|211
+Caracalla|211|217
+Diokletian|284|305
+Konstantin der Große|324|337|Konstantin
+Theodosius I.|379|395|Theodosius
+#hrr|Wer herrschte|als König oder Kaiser im römisch-deutschen Reich|Römisch-deutsche Könige und Kaiser|0|de
+Karl der Große|800|814
+Otto I.|936|973|Otto der Große
+Heinrich II.|1002|1024
+Heinrich IV.|1056|1105
+Friedrich Barbarossa|1152|1190|Barbarossa;Friedrich I
+Friedrich II.|1212|1250
+Rudolf von Habsburg|1273|1291|Rudolf I
+Karl IV.|1346|1378
+Sigismund|1411|1437
+Friedrich III.|1440|1493
+Maximilian I.|1493|1519|Maximilian
+Karl V.|1519|1556
+Rudolf II.|1576|1612
+Ferdinand II.|1619|1637
+Leopold I.|1658|1705|Leopold
+Karl VI.|1711|1740
+Joseph II.|1765|1790
+Franz II.|1792|1806
+#preussen|Wer war|König von Preußen|Könige von Preußen|1|de
+Friedrich I.|1701|1713
+Friedrich Wilhelm I.|1713|1740|Soldatenkönig
+Friedrich der Große|1740|1786|Friedrich II;Alter Fritz
+Friedrich Wilhelm II.|1786|1797
+Friedrich Wilhelm III.|1797|1840
+Friedrich Wilhelm IV.|1840|1861
+Wilhelm I.|1861|1888
+Wilhelm II.|1888|1918
+#reich|Wer war|Reichskanzler|Reichskanzler|0|de
+Otto von Bismarck|1871|1890
+Leo von Caprivi|1890|1894
+Chlodwig zu Hohenlohe-Schillingsfürst|1894|1900|Hohenlohe
+Bernhard von Bülow|1900|1909
+Theobald von Bethmann Hollweg|1909|1917|Bethmann Hollweg
+Heinrich Brüning|1930|1932
+Adolf Hitler|1933|1945
+#kanzler|Wer war|Bundeskanzler|Bundeskanzler|1|de
+Konrad Adenauer|1949|1963
+Ludwig Erhard|1963|1966
+Kurt Georg Kiesinger|1966|1969
+Willy Brandt|1969|1974
+Helmut Schmidt|1974|1982
+Helmut Kohl|1982|1998
+Gerhard Schröder|1998|2005
+Angela Merkel|2005|2021
+Olaf Scholz|2021|2025
+Friedrich Merz|2025|2027
+#bupraes|Wer war|Bundespräsident|Bundespräsidenten|0|de
+Theodor Heuss|1949|1959
+Heinrich Lübke|1959|1969
+Gustav Heinemann|1969|1974
+Walter Scheel|1974|1979
+Karl Carstens|1979|1984
+Richard von Weizsäcker|1984|1994|Weizsäcker
+Roman Herzog|1994|1999
+Johannes Rau|1999|2004
+Horst Köhler|2004|2010
+Christian Wulff|2010|2012
+Joachim Gauck|2012|2017
+Frank-Walter Steinmeier|2017|2027
+#ddr|Wer war|SED-Chef in der DDR|Führung der DDR|0|de
+Walter Ulbricht|1950|1971
+Erich Honecker|1971|1989
+#england|Wer regierte|in England|Könige und Königinnen von England|0
+Wilhelm der Eroberer|1066|1087|Wilhelm I
+Richard Löwenherz|1189|1199|Richard I
+Johann Ohneland|1199|1216
+Eduard III.|1327|1377
+Heinrich V.|1413|1422
+Heinrich VII.|1485|1509
+Heinrich VIII.|1509|1547
+Maria I.|1553|1558|Maria Tudor;Bloody Mary
+Elisabeth I.|1558|1603
+Jakob I.|1603|1625
+Karl I.|1625|1649
+Karl II.|1660|1685
+#gb|Wer regierte|in Großbritannien|Britische Könige und Königinnen|1
+Anne|1707|1714|Königin Anne;Anna
+Georg I.|1714|1727
+Georg II.|1727|1760
+Georg III.|1760|1820
+Georg IV.|1820|1830
+Wilhelm IV.|1830|1837
+Victoria|1837|1901|Königin Victoria;Viktoria
+Eduard VII.|1901|1910
+Georg V.|1910|1936
+Georg VI.|1936|1952
+Elisabeth II.|1952|2022
+Charles III.|2022|2027|Karl III;König Charles
+#premier|Wer war|britischer Premierminister|Britische Premierminister|0
+Winston Churchill|1940|1945;1951|1955
+Clement Attlee|1945|1951
+Anthony Eden|1955|1957
+Harold Macmillan|1957|1963
+Harold Wilson|1964|1970;1974|1976
+Edward Heath|1970|1974
+James Callaghan|1976|1979
+Margaret Thatcher|1979|1990
+John Major|1990|1997
+Tony Blair|1997|2007
+Gordon Brown|2007|2010
+David Cameron|2010|2016
+Theresa May|2016|2019
+Boris Johnson|2019|2022
+Rishi Sunak|2022|2024
+#frkoenig|Wer herrschte|in Frankreich|Könige und Kaiser von Frankreich|1
+Franz I.|1515|1547
+Heinrich IV.|1589|1610
+Ludwig XIII.|1610|1643
+Ludwig XIV.|1643|1715|Sonnenkönig
+Ludwig XV.|1715|1774
+Ludwig XVI.|1774|1792
+Napoleon Bonaparte|1799|1814|Napoleon I;Napoleon
+Ludwig XVIII.|1815|1824
+Karl X.|1824|1830
+Louis-Philippe I.|1830|1848|Louis Philippe
+Napoleon III.|1852|1870
+#frpraes|Wer war|Präsident von Frankreich|Präsidenten von Frankreich|0
+Charles de Gaulle|1959|1969
+Georges Pompidou|1969|1974
+Valéry Giscard d’Estaing|1974|1981|Giscard
+François Mitterrand|1981|1995
+Jacques Chirac|1995|2007
+Nicolas Sarkozy|2007|2012
+François Hollande|2012|2017
+Emmanuel Macron|2017|2027
+#usa|Wer war|Präsident der USA|Präsidenten der USA|1
+George Washington|1789|1797
+John Adams|1797|1801
+Thomas Jefferson|1801|1809
+James Madison|1809|1817
+James Monroe|1817|1825
+Andrew Jackson|1829|1837
+Abraham Lincoln|1861|1865
+Andrew Johnson|1865|1869
+Ulysses S. Grant|1869|1877
+Theodore Roosevelt|1901|1909
+William Howard Taft|1909|1913
+Woodrow Wilson|1913|1921
+Warren G. Harding|1921|1923
+Calvin Coolidge|1923|1929
+Herbert Hoover|1929|1933
+Franklin D. Roosevelt|1933|1945
+Harry S. Truman|1945|1953
+Dwight D. Eisenhower|1953|1961
+John F. Kennedy|1961|1963|JFK
+Lyndon B. Johnson|1963|1969
+Richard Nixon|1969|1974
+Gerald Ford|1974|1977
+Jimmy Carter|1977|1981
+Ronald Reagan|1981|1989
+George H. W. Bush|1989|1993
+Bill Clinton|1993|2001
+George W. Bush|2001|2009
+Barack Obama|2009|2017
+Donald Trump|2017|2021;2025|2027
+Joe Biden|2021|2025
+#zar|Wer herrschte|als Zar oder Zarin in Russland|Zaren von Russland|0
+Iwan der Schreckliche|1547|1584|Iwan IV
+Peter der Große|1689|1725|Peter I
+Elisabeth|1741|1762
+Katharina die Große|1762|1796|Katharina II
+Alexander I.|1801|1825
+Nikolaus I.|1825|1855
+Alexander II.|1855|1881
+Alexander III.|1881|1894
+Nikolaus II.|1894|1917
+#udssr|Wer führte|die Sowjetunion|Führung der Sowjetunion|0
+Lenin|1922|1924
+Josef Stalin|1927|1953
+Nikita Chruschtschow|1953|1964
+Leonid Breschnew|1964|1982
+Michail Gorbatschow|1985|1991
+#russland|Wer war|Präsident von Russland|Präsidenten von Russland|0
+Boris Jelzin|1991|1999
+Wladimir Putin|2000|2008;2012|2027
+Dmitri Medwedew|2008|2012
+#oesterreich|Wer war|Kaiser von Österreich|Kaiser von Österreich|0
+Franz I.|1804|1835
+Ferdinand I.|1835|1848
+Franz Joseph I.|1848|1916|Franz Joseph
+Karl I.|1916|1918
+#papst|Wer war|Papst|Päpste|1
+Pius XI.|1922|1939
+Pius XII.|1939|1958
+Johannes XXIII.|1958|1963
+Paul VI.|1963|1978
+Johannes Paul II.|1978|2005
+Benedikt XVI.|2005|2013
+Franziskus|2013|2025
+Leo XIV.|2025|2027
+#china|Wer führte|die Volksrepublik China|Führung der Volksrepublik China|0
+Mao Zedong|1949|1976|Mao
+Deng Xiaoping|1979|1989|Deng
+Jiang Zemin|1989|2002|Jiang
+Hu Jintao|2002|2012|Hu
+Xi Jinping|2012|2027|Xi

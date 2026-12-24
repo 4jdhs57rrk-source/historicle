@@ -3,13 +3,17 @@ const $ = id => document.getElementById(id);
 const REG = [['w', 'Alle Zeiten', -9999, 9999], ['an', 'Altertum', -9999, 499], ['mi', 'Mittelalter', 500, 1499], ['nz', 'Frühe Neuzeit', 1500, 1799], ['j19', '19. Jahrhundert', 1800, 1899], ['j20', '20. Jahrhundert', 1900, 1999], ['he', 'Ab 2000', 2000, 9999], ['de', 'Deutschland', -9999, 9999]];
 const ICON = {
   p: '<circle cx="12" cy="8" r="4.500"/><path d="M3.500 21c.6-5 4-7.500 8.500-7.500s7.900 2.500 8.500 7.500"/>', w: '<path d="M6 3h12M6 21h12M7.500 3c0 5 4.500 6 4.500 9s-4.500 4-4.500 9M16.500 3c0 5-4.500 6-4.500 9s4.500 4 4.500 9"/>',
-  g: '<path d="M8.500 9a3.500 3.500 0 1 1 5.300 3c-1.200.8-1.800 1.500-1.800 3M12 18.500v.1"/><circle cx="12" cy="12" r="10"/>', h: '<path d="M3 7l4.500 5L12 4l4.500 8L21 7l-2 12H5z"/>', e: '<path d="M4 4l11 11M20 4L9 15M13 17l4-4M7 13l4 4M15.500 15.500L20 20M8.500 15.500L4 20"/>', d: '<path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/>' };
+  g: '<path d="M8.500 9a3.500 3.500 0 1 1 5.300 3c-1.200.8-1.800 1.500-1.800 3M12 18.500v.1"/><circle cx="12" cy="12" r="10"/>', h: '<path d="M3 7l4.500 5L12 4l4.500 8L21 7l-2 12H5z"/>', e: '<path d="M4 4l11 11M20 4L9 15M13 17l4-4M7 13l4 4M15.500 15.500L20 20M8.500 15.500L4 20"/>', d: '<path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/>',
+  r: '<path d="M7 4v16M3.500 16.500L7 20l3.500-3.500M14 6h7M14 12h5M14 18h3"/>', z: '<circle cx="8.500" cy="8" r="3.700"/><path d="M1.800 20c.5-4 3.100-6 6.700-6s6.200 2 6.700 6M15.500 4.800a3.600 3.600 0 0 1 0 6.600M18 14.600c2.500.8 3.900 2.600 4.200 5.400"/>', q: '<path d="M4 4.500h16v12h-8.500L7 20.500v-4H4zM8 8.800h8M8 12.300h5"/>' };
 const MODE = [
   ['p', 'Personen', ['Bekannte Personen, vier Antworten', 'Alle Personen, ähnliche Antworten', 'Alle Personen, Namen selbst eintippen']],
   ['w', 'Wann war das?', ['Bekannte Ereignisse, drei Versuche', 'Alle Ereignisse, zwei Versuche, genauer', 'Alle Ereignisse, ein Versuch, sehr genau']],
   ['g', 'Geheime Person', ['Bekannte Personen, mit Jahren und Richtung', 'Alle Personen, mit Jahren', 'Alle Personen, nur die Farbe hilft']],
   ['h', 'Herrscher', ['Bekannte Ämter, vier Antworten', 'Alle Ämter, vier Antworten aus derselben Zeit', 'Alle Ämter, Namen selbst eintippen']],
-  ['e', 'Ereignisse', ['Bekannte Ereignisse, Bild und Jahr', 'Alle Ereignisse, nur das Bild', 'Alle Ereignisse, nur das Jahr']]];
+  ['e', 'Ereignisse', ['Bekannte Ereignisse, Bild und Jahr', 'Alle Ereignisse, nur das Bild', 'Alle Ereignisse, nur das Jahr']],
+  ['r', 'Reihenfolge', ['Fünf bekannte Ereignisse ordnen, zwei Versuche', 'Fünf von allen Ereignissen ordnen, zwei Versuche', 'Fünf Ereignisse dicht beieinander, ein Versuch']],
+  ['z', 'Zeitgenossen', ['Zwei bekannte Personen, ja oder nein', 'Alle Personen, vier Antworten', 'Alle Personen, oft nur knapp daneben']],
+  ['q', 'Zitate', ['Berühmte Zitate, vier Antworten', 'Alle Zitate, vier Antworten', 'Alle Zitate, Namen selbst eintippen']]];
 const KIND = { k: 'Kriege', p: 'Politik', e: 'Entdecker', w: 'Welt' };
 const TIP = 10;
 const shuffle = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.random() * i-- | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -19,7 +23,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const KEY = 'historicle1';
 // box = Lernstufe je Frage, coins: e verdient / s ausgegeben, day = Tagesrätsel und Serie
 // shop = Gekauftes (own), Ausgewähltes (use) und Serien-Schutz (b gekauft / u verbraucht)
-let save = { cfg: { r: 'w', m: 'p', d: 0, n: 10, k: 'a', th: 'auto', snd: 1, tab: 's', al: 'p' }, know: {}, box: {}, coins: { e: 0, s: 0 }, day: { id: 0, res: [], last: 0, streak: 0 }, shop: { own: [], use: { s: 'klassisch', g: 'klassisch', k: 'punkte', t: 0 }, b: 0, u: 0 } };
+let save = { cfg: { r: 'w', m: 'p', d: 0, n: 10, k: 'a', th: 'auto', snd: 1, tab: 's', al: 's' }, know: {}, box: {}, coins: { e: 0, s: 0 }, day: { id: 0, res: [], last: 0, streak: 0 }, shop: { own: [], use: { s: 'klassisch', g: 'klassisch', k: 'punkte', t: 0 }, b: 0, u: 0 } };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.know) save = { cfg: { ...save.cfg, ...s.cfg }, know: s.know, box: s.box || {}, coins: { ...save.coins, ...s.coins }, day: { ...save.day, ...s.day }, shop: { ...save.shop, ...s.shop } }; } catch {}
 let fresh = true; try { fresh = !localStorage.getItem(KEY); } catch {}
 let cloud = null, timer = 0, busy = false, dirty = false, where = 'local', stale = false; // where: local, wait, cloud, fail
@@ -101,12 +105,12 @@ function draw(list, m, n) {
 }
 const coins = () => save.coins.e - save.coins.s;
 // ---- Was eine richtige Antwort wert ist: je Spielart leicht, mittel, schwer ----
-const WORTH = { p: [1, 2, 4], w: [1, 2, 4], g: [2, 3, 5], h: [1, 2, 5], e: [1, 2, 3] };
+const WORTH = { p: [1, 2, 4], w: [1, 2, 4], g: [2, 3, 5], h: [1, 2, 5], e: [1, 2, 3], r: [2, 3, 5], z: [1, 2, 3], q: [1, 2, 4] };
 const clean = n => n > 20 ? 25 : n === 20 ? 12 : n >= 10 ? 5 : 0; // Bonus für eine Runde ohne Fehler
 const word = n => `${n.toLocaleString('de')} ${n === 1 ? 'Coin' : 'Coins'}`;
 function worth(p) { // vor learn() aufrufen, denn das überschreibt den letzten Stand
   const { c, tips, tries, day } = run, k = c.m + ':' + p.id, t = save.know[k];
-  const slow = tips || (c.m === 'g' ? tries.length > 4 : c.m === 'w' ? tries.length > 1 : false);
+  const slow = tips || (c.m === 'g' ? tries.length > 4 : c.m === 'w' || c.m === 'r' ? tries.length > 1 : false);
   if (day) return slow ? 1 : 2;
   if (t !== undefined && new Date(Math.abs(t) * 1000).toDateString() === new Date().toDateString()) return 1; // heute schon dran gewesen
   return (slow ? 1 : WORTH[c.m][c.d]) + (due(k) ? 1 : 0);
@@ -144,30 +148,34 @@ function sound(list, type = 'sine', vol = .16) {
 const SND = {
   ok: () => sound([[659, 0, .16], [988, .1, .32]]), no: () => sound([[262, 0, .2], [208, .13, .34]], 'triangle'),
   coin: () => sound([[1319, 0, .08], [1760, .06, .28]], 'sine', .07), tip: () => sound([[784, 0, .14], [1047, .08, .22]], 'sine', .1),
-  near: t => sound([[220 + 440 * t, 0, .24]], 'triangle'), buy: () => sound([523, 659, 784, 1047].map((f, i) => [f, i * .08, .35])),
+  tick: () => sound([[620, 0, .05]], 'triangle', .08), near: t => sound([[220 + 440 * t, 0, .24]], 'triangle'), buy: () => sound([523, 659, 784, 1047].map((f, i) => [f, i * .08, .35])),
   end: q => sound((q >= .7 ? [523, 659, 784, 1047, 1319] : q >= .4 ? [523, 659, 784] : [523, 587]).map((f, i, a) => [f, i * .13, i === a.length - 1 ? .8 : .3])) };
 
-let P, E, H, O, BY, G, L, ATLAS, run = null;
+let P, E, H, O, Q, DAYS, BY, G, L, ATLAS, run = null;
 // ---- Inhalte: P Personen, E Ereignisse, H Herrscher, O Ämter ----
 const about = y => y < -200 ? 'um ' : '';
 const life = p => p.d === null ? `geboren ${p.b}` : `${about(p.b)}${YEAR(p.b)} bis ${YEAR(p.d)}`;
 const terms = p => p.r.map(([a, b]) => b >= 2026 ? `seit ${a}` : `${YEAR(a)} bis ${YEAR(b)}`).join(' und ');
-const when = p => p.o ? `${O[p.o].list}, ${terms(p)}` : p.y !== undefined ? about(p.y) + YEAR(p.y) : life(p);
+const when = p => p.by ? BY.get(p.by).n : p.o ? `${O[p.o].list}, ${terms(p)}` : p.y !== undefined ? about(p.y) + YEAR(p.y) : life(p);
 const span = r => REG.find(x => x[0] === r).slice(2);
 // Jahre, in denen eindeutig nur diese Person im Amt war (ohne Wechseljahre)
 const years = (p, r = 'w') => { const [lo, hi] = span(r); return p.r.flatMap(([a, b]) => { const l = []; for (let y = a + 1; y < b; y++) if (y && y >= lo && y <= hi) l.push(y); return l; }); };
-const fits = (p, r) => { if (r === 'w') return true; if (r === 'de') return !!(p.o ? O[p.o].de : p.de); const [lo, hi] = span(r);
+const fits = (p, r) => { if (r === 'w') return true; if (p.by) return fits(BY.get(p.by), r); if (r === 'de') return !!(p.o ? O[p.o].de : p.de); const [lo, hi] = span(r);
   if (p.o) return years(p, r).length > 0; if (p.y !== undefined) return p.y >= lo && p.y <= hi; return r === 'he' ? p.d === null || p.d >= 2005 : p.b + 40 >= lo && p.b + 40 <= hi; };
-const base = m => m === 'p' || m === 'g' ? P : m === 'h' ? H : E, memo = {};
-const listOf = (r, m, k = 'a') => (memo[r + m + k] ??= base(m).filter(p => fits(p, r) && (m !== 'e' && m !== 'w' || k === 'a' || p.k === k)));
+const base = m => m === 'p' || m === 'g' ? P : m === 'z' ? P.filter(p => mates(p).length) : m === 'h' ? H : m === 'q' ? Q : E, memo = {};
+// Gemeinsame Lebensjahre zweier Personen, negativ: so viele Jahre lagen dazwischen
+const shared = (a, b) => { const n = Math.min(a.d ?? 2026, b.d ?? 2026) - Math.max(a.b, b.b); return n; };
+const mates = p => p.mt ??= P.filter(x => x !== p && shared(x, p) >= (p.b < 1400 ? 20 : 10));
+const thin = (r, m) => m === 'q' && Q.filter(p => fits(p, r)).length < 4; // zu wenige Zitate in dieser Epoche
+const listOf = (r, m, k = 'a') => (memo[r + m + k] ??= base(m).filter(p => (fits(p, r) || thin(r, m)) && (m !== 'e' && m !== 'w' || k === 'a' || p.k === k)));
 const kinds = m => m === 'e' || m === 'w';
 function pool({ r, m, d, k }) {
   const all = listOf(r, m, kinds(m) ? k : 'a'); let l = d ? all : all.filter(p => p.o ? O[p.o].e : p.e); if (m === 'e' && d === 1) l = l.filter(p => p.i !== undefined);
-  return l.length < 4 ? all : l;
+  return l.length < (m === 'r' ? 8 : 4) ? all : l;
 }
 // ---- Bilder: große Bögen, aus denen jeweils ein Feld gezeigt wird ----
 const sheets = {}, load = src => sheets[src] ??= new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => { delete sheets[src]; ok(null); }; im.src = src; });
-const VER = top === self ? '?v=c8ba06e8' : ''; // Stand der Daten und Bilder
+const VER = top === self ? '?v=b117fc52' : ''; // Stand der Daten und Bilder
 const place = p => p.y === undefined ? { src: `img/p${p.i / 16 | 0}.webp${VER}`, x: p.i % 4, y: (p.i % 16) >> 2, c: 4, r: 4, w: 320, h: 400 } : { src: `img/e${p.i / 15 | 0}.webp${VER}`, x: p.i % 3, y: (p.i % 15) / 3 | 0, c: 3, r: 5, w: 400, h: 300 };
 function shot(p, name = 'Bild') { const q = place(p), e = document.createElement('div'); e.className = 'shot ' + (p.y === undefined ? 'tall' : 'wide'); e.setAttribute('role', 'img'); e.setAttribute('aria-label', name); e.style.cssText = `background-image:url(${q.src});background-size:${q.c * 100}% ${q.r * 100}%;background-position:${q.x / (q.c - 1) * 100}% ${q.y / (q.r - 1) * 100}%`; return e; }
 const thumb = p => p.t === undefined ? `<i class="th txt">${esc(p.y !== undefined ? (p.y < 0 ? '−' : '') + Math.abs(p.y) : p.n[0])}</i>` : `<i class="th" style="background-size:${ATLAS.n * 100}% ${ATLAS.r * 100}%;background-position:${p.t % ATLAS.n / (ATLAS.n - 1) * 100}% ${(p.t / ATLAS.n | 0) / (ATLAS.r - 1) * 100}%"></i>`;
@@ -246,24 +254,39 @@ function home() {
   { const b = $('modes').firstElementChild, t = today(), D = save.day, n = D.id === t ? D.res.length : 0, on = D.last && t - D.last - 1 <= guards() ? D.streak : 0, s = b.querySelector('svg');
     s.classList.toggle('nil', !n); s.style.setProperty('--p', n * 20); b.classList.toggle('did', D.last === t); b.querySelector('small').textContent = on ? `${on} ${on === 1 ? 'Tag' : 'Tage'} in Folge` : ''; }
   for (const b of [...$('modes').children].slice(1)) { const all = listOf(c.r, b.dataset.v), n = known(b.dataset.v, all), s = b.querySelector('svg'); s.classList.toggle('nil', !n); s.style.setProperty('--p', n / all.length * 100); b.setAttribute('aria-label', `${b.textContent}, ${n} von ${all.length} gekonnt`); }
+  heute(); $('cup').classList.toggle('dot', SETS.some(ready)); $('cup').setAttribute('aria-label', SETS.some(ready) ? 'Album, Belohnung wartet' : 'Album');
   G.show(crowd(c.r)); G.spin = true; G.ask();
 }
-function goHome() { screen('home', () => { home(); look(); pop($('homeStage'), { easing: GLIDE }); rise([$('home').querySelector('header'), $('regions'), ...$('modes').children]); }); }
+function goHome() { screen('home', () => { home(); look(); pop($('homeStage'), { easing: GLIDE }); rise([$('home').querySelector('header'), $('today'), $('regions'), ...$('modes').children]); }); }
 function look() { G.go(4); }
+
+// ---- Heute vor … Jahren ----
+const MON = 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split(' ');
+const stamp = d => String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+// Einträge: [Jahr, Text] oder [id, b geboren | d gestorben | e Ereignis]
+const dayList = d => (DAYS[stamp(d)] || []).map(([a, b]) => { if (typeof a === 'number') return { y: a, text: b }; const p = BY.get(a); return { p, y: b === 'e' ? p.y : p[b], text: b === 'e' ? p.n : b === 'b' ? `${p.n} wird geboren` : `${p.n} stirbt` }; }).filter(x => x.y !== undefined);
+const since = (y, d) => { const n = d.getFullYear() - y - (y < 0 ? 1 : 0); return n > 0 ? `vor ${jahre(n).replace('Jahre', 'Jahren')}` : 'in diesem Jahr'; };
+const mark = x => x.p ? thumb(x.p) : `<i class="th txt">${x.y}</i>`;
+function heute() {
+  const d = new Date(), l = dayList(d), b = $('today'); b.hidden = !l.length; if (!l.length) return; const good = l.filter(x => !x.text.endsWith(' stirbt')), k = good.length ? good : l, x = k[d.getFullYear() % k.length];
+  b.innerHTML = `${mark(x)}<span><small>Heute ${since(x.y, d)}</small>${esc(x.text)}</span>`;
+  b.onclick = () => { part('cal'); $('shTitle').textContent = `${d.getDate()}. ${MON[d.getMonth()]}`; $('shSub').textContent = 'Das geschah an diesem Tag'; const u = $('calList'); u.innerHTML = '';
+    for (const x of [...l].sort((a, b) => a.y - b.y)) { const e = document.createElement(x.p ? 'button' : 'div'); e.innerHTML = `${mark(x)}<span>${esc(x.text)}<small>${YEAR(x.y)}, ${since(x.y, d)}</small></span>`; if (x.p) e.onclick = () => info(x.p); u.append(e); } sheet(); };
+}
 
 // ---- Blatt für Schwierigkeit und Länge ----
 const card = $('sheet').querySelector('section');
 function setup(open = true) {
   const c = cfg(), nat = kinds(c.m); if (nat && listOf(c.r, c.m, c.k).length < 4) c.k = 'a';
   const all = listOf(c.r, c.m, nat ? c.k : 'a'), n = pool(c).length, again2 = all.filter(p => due(c.m + ':' + p.id)).length, m = MODE.find(m => m[0] === c.m); part('setup');
-  $('shTitle').textContent = m[1]; $('shSub').textContent = `${REG.find(r => r[0] === c.r)[1]}, ${known(c.m, all)} von ${all.length} gekonnt${again2 ? `, ${again2} zum Wiederholen` : ''}`;
+  $('shTitle').textContent = m[1]; $('shSub').textContent = `${thin(c.r, c.m) ? 'Alle Zeiten' : REG.find(r => r[0] === c.r)[1]}, ${known(c.m, all)} von ${all.length} gekonnt${again2 ? `, ${again2} zum Wiederholen` : ''}`;
   $('kinds').hidden = !nat; if (open) sheet(); const again = () => setup(false);
   choose('diffs', [[0, 'Leicht'], [1, 'Mittel'], [2, 'Schwer']], 'd', again); choose('lens', [[5, '5'], [10, '10'], [20, '20'], [0, 'Alle']], 'n', again);
   if (nat) choose('kinds', [['a', 'Alles'], ...Object.entries(KIND).filter(([k]) => listOf(c.r, c.m, k).length > 3)], 'k', again);
   const text = `${m[2][c.d]}, ${n} insgesamt`, len = Math.min(c.n || 999, n), pay = `${word(WORTH[c.m][c.d])} pro Antwort${clean(len) ? `, ${clean(len)} extra ohne Fehler` : ''}`;
   if ($('desc').textContent !== text + pay) { $('desc').innerHTML = `${text}<span><i class="coin"></i>${pay}</span>`; if (!open) move($('desc'), [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 320); }
 }
-const part = id => { for (const x of ['setup', 'about', 'facts', 'cred']) $(x).hidden = x !== id; };
+const part = id => { for (const x of ['setup', 'about', 'facts', 'cred', 'cal']) $(x).hidden = x !== id; };
 function sheet() { $('sheet').hidden = false; move($('shade'), [{ opacity: 0 }, { opacity: 1 }], 280); move(card, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 520); }
 async function shut() { if ($('sheet').hidden) return; const y = card.style.transform || 'none'; move($('shade'), [{ opacity: 1 }, { opacity: 0 }], 230, { fill: 'both' }); await move(card, [{ transform: y }, { transform: 'translateY(105%)' }], 230, { easing: 'ease-in', fill: 'both' }).done; $('sheet').hidden = true; card.style.transform = ''; for (const e of [card, $('shade')]) e.getAnimations().forEach(a => a.cancel()); }
 $('shade').onclick = $('close').onclick = () => shut();
@@ -284,10 +307,11 @@ addEventListener('resize', () => ['regions', 'diffs', 'lens', 'kinds', 'theme', 
 // ---- Runde ----
 // ---- Tagesrätsel: für alle am selben Tag gleich, fünf gemischte Fragen ----
 const today = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
-const DAY = ['p', 'w', 'h', 'e', 'g'];
+
 const dice = s => { let a = s * 2654435761 >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; };
 function daily() {
   const t = today(); if (save.day.id !== t) { save.day.id = t; save.day.res = []; save.day.won = 0; }
+  const mix = dice(t + 99), DAY = ['p', 'w', ...['h', 'e', 'g', 'r', 'z', 'q'].map(m => [mix(), m]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1])].sort((a, b) => (a === 'g') - (b === 'g')); // drei der übrigen Spielarten wechseln täglich
   const rnd = dice(t), used = []; for (const m of DAY) { const l = pool({ r: 'w', m, d: 0, k: 'a' }); let p; do p = l[rnd() * l.length | 0]; while (used.includes(p)); used.push(p); }
   play({ c: { r: 'w', d: 0, n: 5, k: 'a', m: 'p' }, q: used, ms: DAY, day: t, seed: t, i: save.day.res.length, res: save.day.res.map(([ok, t], i) => ({ p: used[i], ok, t })), won: save.day.won || 0 });
 }
@@ -299,31 +323,34 @@ let auto = 0;
 const yearNow = y => { $('year').textContent = YEAR(y); };
 function question() {
   clearTimeout(auto); if (run.ms) { run.c.m = run.ms[run.i]; run.c.d = 0; }
-  const { c, q, i } = run, m = c.m, p = run.p = q[i], typed = m === 'g' || c.d === 2 && (m === 'p' || m === 'h'), line = m === 'w', img = p.i !== undefined && (m === 'p' || m === 'g' || m === 'w' || m === 'e' && c.d < 2);
-  run.done = false; run.tips = 0; run.tries = []; run.typed = typed; $('tips').innerHTML = ''; purse();
+  const { c, q, i } = run, m = c.m, p = run.p = q[i], typed = m === 'g' || c.d === 2 && (m === 'p' || m === 'h' || m === 'q'), line = m === 'w', duo = m === 'z' && c.d === 0, img = p.i !== undefined && (m === 'z' || m === 'p' || m === 'g' || m === 'w' || m === 'e' && c.d < 2);
+  run.done = false; run.tips = 0; run.tries = []; run.typed = typed; run.sol = m === 'q' ? BY.get(p.by) : p; run.opts = null; if (m === 'z') pair(p, c); if (m === 'r') deal(p, c); $('tips').innerHTML = ''; purse();
   $('bar').firstElementChild.style.width = i / q.length * 100 + '%'; $('num').textContent = `${i + 1}/${q.length}`;
   if (m === 'h') { const l = years(p, c.r); run.year = l[dice(run.seed + i * 7919)() * l.length | 0]; }
-  const Y = run.year, ask = { p: ['Wer ist das?', ''], g: ['Welche Person versteckt sich hier?', ''], w: ['', p.n], h: m === 'h' ? [`${O[p.o].v} ${about(Y)}${YEAR(Y)}`, `${O[p.o].q}?`] : [], e: img && c.d ? ['Welches Ereignis ist hier zu sehen?', ''] : [img ? 'Was ist hier zu sehen?' : 'Was geschah in diesem Jahr?', about(p.y) + YEAR(p.y)] }[m];
+  $('order').hidden = m !== 'r'; if (m === 'q') load(place(run.sol).src);
+  const Y = run.year, ask = { p: ['Wer ist das?', ''], g: ['Welche Person versteckt sich hier?', ''], w: ['', p.n], h: m === 'h' ? [`${O[p.o].v} ${about(Y)}${YEAR(Y)}`, `${O[p.o].q}?`] : [], e: img && c.d ? ['Welches Ereignis ist hier zu sehen?', ''] : [img ? 'Was ist hier zu sehen?' : 'Was geschah in diesem Jahr?', about(p.y) + YEAR(p.y)],
+    r: [`Ordne von früh nach spät, ${c.d < 2 ? 'zwei Versuche' : 'ein Versuch'}`, ''], z: duo ? ['Lebten beide zur selben Zeit?', ''] : ['Wer lebte zur selben Zeit wie', `${p.n}?`], q: ['Wer hat das gesagt?', p.n] }[m];
   if (line) { run.left = [3, 2, 1][c.d]; ask[0] = `${run.left === 1 ? 'Ein Versuch' : run.left === 2 ? 'Zwei Versuche' : 'Drei Versuche'}, ${jahre(slack(p, c.d))} daneben ${slack(p, c.d) === 1 ? 'gilt' : 'gelten'} noch`; }
   $('askSmall').textContent = ask[0]; $('askBig').textContent = ask[1]; $('askBig').hidden = !ask[1];
-  const pic = $('pic'); pic.hidden = !img; pic.innerHTML = ''; pic.className = m;
-  if (img && m !== 'g') { pic.append(shot(p)); load(place(p).src); } else if (img) { const b = document.createElement('div'); b.className = 'shot tall'; b.innerHTML = '<canvas role="img" aria-label="Verpixeltes Porträt"></canvas>'; pic.append(b); blur(b, p, FINE[0]); }
+  const pic = $('pic'); pic.hidden = !img; pic.innerHTML = ''; pic.className = m + (duo ? ' duo' : '');
+  if (duo) for (const x of [p, run.mate]) { const f = document.createElement('figure'), t = document.createElement('figcaption'); t.textContent = x.n; f.append(x.i === undefined ? '' : shot(x, x.n), t); pic.append(f); } else if (img && m !== 'g') { pic.append(shot(p)); load(place(p).src); } else if (img) { const b = document.createElement('div'); b.className = 'shot tall'; b.innerHTML = '<canvas role="img" aria-label="Verpixeltes Porträt"></canvas>'; pic.append(b); blur(b, p, FINE[0]); }
   const nx = q[i + 1]; if (nx?.i !== undefined) load(place(nx).src);
   $('typing').hidden = !typed; $('guess').value = ''; $('sugg').innerHTML = ''; $('sugg').hidden = m !== 'g'; $('guess').placeholder = 'Name'; $('guess').setAttribute('aria-label', 'Name');
-  $('tries').innerHTML = ''; $('tries').hidden = m !== 'g'; $('opts').hidden = typed || line; $('dialer').hidden = !line; $('tip').hidden = m !== 'g'; tipText(); $('next').hidden = $('msg').hidden = true;
+  $('tries').innerHTML = ''; $('tries').hidden = m !== 'g'; $('opts').hidden = typed || line || m === 'r'; $('dialer').hidden = !line; $('tip').hidden = m !== 'g'; tipText(); $('next').hidden = $('msg').hidden = true;
   $('giveup').hidden = !typed; $('giveup').textContent = m === 'g' ? 'Auflösen' : 'Weiß ich nicht'; $('foot').hidden = !typed;
   stage(line || m === 'h'); $('play').className = `screen m-${m}${img ? '' : ' bare'}`; if (typed) $('play').classList.add('typed');
   if (!$('opts').hidden) options(p);
   if (line) { const [lo, hi] = span(c.r), a = Math.max(lo, -1200), b = Math.min(hi, 2020), mid = Math.round(Line.year((Line.pos(a) + Line.pos(b)) / 2)); L.set({ live: true, onYear: yearNow }); L.last = null; if (!i || !run.res.at(-1)?.ok) L.go(mid, 700); else L.tell(); yearNow(L.val); }
   else if (m === 'h') { L.set({ pins: [{ y: Y, text: YEAR(Y), col: G.c.sun, ink: '#2b2000', main: 1 }] }); L.go(Y, 800); }
   rise([$('askSmall'), $('askBig')], 50, 14); if (img) move(pic.firstElementChild, [{ opacity: 0, transform: 'translateX(70px) rotate(3deg) scale(.9)' }, { opacity: 1, transform: 'none' }], 620);
-  $('opts').className = ''; rise($('opts').children, 55, 26, 90); if (typed) rise([$('typing'), $('giveup')], 60, 18, 120); if (line) rise([$('dialer')], 60, 18, 120);
+  $('opts').className = ''; rise($('opts').children, 55, 26, 90); if (typed) rise([$('typing'), $('giveup')], 60, 18, 120); if (line) rise([$('dialer')], 60, 18, 120); if (m === 'r') rise([...$('sort').children, $('check')], 45, 22, 60);
   if (typed && matchMedia('(hover:hover)').matches) $('guess').focus();
 }
 function stage(on) { const fresh = on && $('playStage').hidden; if (fresh) move($('playStage'), [{ opacity: 0, transform: 'translateY(50px) scale(.94)' }, { opacity: 1, transform: 'none' }], 620); $('playStage').hidden = !on; if (on) L.size(); }
 
 // Falsche Antworten sollen glaubwürdig sein: gleiche Gruppe, gleiche Zeit, gleiches Amt
 function others(p, c) {
+  if (c.m === 'q') return others(BY.get(p.by), { ...c, m: 'p' });
   const m = c.m, o = []; let near;
   if (m === 'h') { const Y = run.year, gap = x => Math.min(...x.r.map(([a, b]) => Y < a ? a - Y : Y > b ? Y - b : 0)); near = H.filter(x => x.o === p.o && x !== p && gap(x) > 0).sort((a, b) => gap(a) - gap(b)); near = shuffle(near.slice(0, c.d ? 4 : 7));
     if (near.length < 3) near.push(...shuffle(H.filter(x => x.o !== p.o && x.n !== p.n && gap(x) > 0 && gap(x) < 160)).sort((a, b) => gap(a) - gap(b)).slice(0, 6)); }
@@ -334,31 +361,73 @@ function others(p, c) {
 }
 function options(p) {
   const { c } = run; $('opts').innerHTML = '';
-  for (const x of shuffle([p, ...others(p, c)])) { const b = document.createElement('button'); b.textContent = x.n; b.dataset.id = x.id; b.lang = 'de'; b.onclick = () => { if (run.done) return; if (x !== p) b.className = 'no'; finish(x === p); }; $('opts').append(b); }
+  const sol = run.sol; for (const x of run.opts || shuffle([sol, ...others(p, c)])) { const b = document.createElement('button'); b.textContent = x.n; b.dataset.id = x.id; b.lang = 'de'; b.onclick = () => { if (run.done) return; if (x !== sol) b.className = 'no'; finish(x === sol, c.m === 'q' && x !== sol ? `Deine Antwort: ${x.n}` : ''); }; $('opts').append(b); }
 }
+
+// Zeitgenossen: Partner und falsche Antworten, mit genug Abstand, damit ungefähre Lebensdaten nichts verfälschen
+function pair(p, c) {
+  const rnd = dice(run.seed + run.i * 7919 + 13), mix = l => l.map(x => [rnd(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), safe = p.b < 1400 ? 60 : c.d === 2 ? 1 : 20, gone = P.filter(x => x !== p && -shared(x, p) >= safe && (x.b >= 1400 || -shared(x, p) >= 60)).sort((a, b) => shared(b, p) - shared(a, p));
+  if (c.d === 0) { const yes = rnd() < .5, known = l => { const k = l.filter(x => x.e && x.i !== undefined); return k.length ? k : l; }; run.mate = mix(yes ? known(mates(p)) : known(gone).slice(0, 16))[0]; const a = [{ id: 'ja', n: 'Ja' }, { id: 'nein', n: 'Nein' }]; run.opts = a; run.sol = a[yes ? 0 : 1]; return; }
+  const m = mates(p), few = [...m].sort((a, b) => shared(a, p) - shared(b, p)); run.mate = run.sol = c.d === 2 ? mix(few.slice(0, 6))[0] : mix(m)[0]; run.opts = mix([run.sol, ...mix(gone.slice(0, c.d === 2 ? 6 : 24)).slice(0, 3)]);
+}
+function lives(l) {
+  l = [...l].sort((a, b) => a.b - b.b); const lo = Math.min(...l.map(p => p.b)), hi = Math.max(...l.map(p => p.d ?? 2026)), w = hi - lo || 1;
+  return `<span class="lives">${l.map(p => `<i style="left:${(p.b - lo) / w * 100}%;width:${((p.d ?? 2026) - p.b) / w * 100}%"></i><small>${esc(p.n)}, ${esc(life(p))}</small>`).join('')}</span>`;
+}
+
+// ---- Reihenfolge: fünf Ereignisse mit dem Finger sortieren ----
+function deal(p, c) {
+  const rnd = dice(run.seed + run.i * 7919 + 29), mix = l => l.map(x => [rnd(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), far = x => Math.abs(Line.pos(x.y) - Line.pos(p.y));
+  let all = mix(pool({ ...c, m: 'r' }).filter(x => x !== p)); if (c.d === 2) all = all.sort((a, b) => far(a) - far(b)).slice(0, 9); let row;
+  for (let gap = [140, 50, 0][c.d]; ; gap = gap > 8 ? gap / 2 : 0) { row = [p]; for (const x of all) if (row.length < 5 && row.every(y => y.y !== x.y && Math.abs(Line.pos(x.y) - Line.pos(y.y)) >= gap)) row.push(x); if (row.length === 5 || !gap) break; }
+  const right = [...row].sort((a, b) => a.y - b.y); do row = mix(row); while (row.every((x, i) => x === right[i])); run.row = row; run.right = right; run.left = c.d < 2 ? 2 : 1;
+  const box = $('sort'); box.className = ''; box.innerHTML = '';
+  for (const x of row) { const b = document.createElement('button'); b.dataset.id = x.id; b.innerHTML = `${thumb(x)}<span>${esc(x.n)}<small></small></span><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg>`; if (x.t === undefined) b.querySelector('.th').textContent = x.n[0]; b.onclick = () => { if (run.done) info(x); }; box.append(b); }
+  $('check').hidden = false;
+}
+{ // Ziehen: die anderen Karten machen Platz
+  const box = $('sort'); let b = null, id = null, y0 = 0, from = 0, to = 0, step = 0, list = [];
+  const place = () => list.forEach((e, i) => { if (e !== b) e.style.transform = i > from && i <= to ? `translateY(${-step}px)` : i < from && i >= to ? `translateY(${step}px)` : ''; });
+  const drop = (a, z) => { const l = run.row; l.splice(z, 0, l.splice(a, 1)[0]); for (const x of l) box.append(box.querySelector(`[data-id="${x.id}"]`)); for (const e of box.children) e.classList.remove('ok'); };
+  box.addEventListener('pointerdown', e => { const t = e.target.closest('button'); if (!t || b || !run || run.done) return; b = t; id = e.pointerId; list = [...box.children]; from = to = list.indexOf(b); y0 = e.clientY; step = list[1].offsetTop - list[0].offsetTop; b.setPointerCapture(id); b.classList.add('drag'); });
+  box.addEventListener('pointermove', e => { if (!b || e.pointerId !== id) return; const dy = Math.max(-from * step - 14, Math.min((list.length - 1 - from) * step + 14, e.clientY - y0)), n = Math.max(0, Math.min(list.length - 1, from + Math.round(dy / step))); b.style.transform = `translateY(${dy}px) scale(1.03)`; if (n !== to) { to = n; place(); SND.tick?.(); } });
+  const up = e => { if (!b || e.pointerId !== id) return; const c = b, y = c.getBoundingClientRect().top; b = null; box.classList.add('still'); for (const x of list) x.style.transform = ''; c.classList.remove('drag'); if (from !== to) drop(from, to); const d = y - c.getBoundingClientRect().top; void box.offsetHeight; box.classList.remove('still'); if (Math.abs(d) > 1) move(c, [{ transform: `translateY(${d}px)` }, { transform: 'none' }], 260); };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  box.addEventListener('keydown', e => { const k = { ArrowUp: -1, ArrowDown: 1 }[e.key], t = e.target.closest('button'); if (!k || !t || run.done) return; e.preventDefault(); const a = [...box.children].indexOf(t), z = a + k; if (z < 0 || z > 4) return; drop(a, z); t.focus(); });
+}
+$('check').onclick = () => {
+  if (!run || run.done || run.c.m !== 'r') return; const { row, right } = run, hits = row.filter((x, i) => x === right[i]).length, kids = [...$('sort').children]; run.tries.push(hits);
+  if (hits < 5 && --run.left > 0) { kids.forEach((e, i) => { e.classList.toggle('ok', row[i] === right[i]); if (row[i] !== right[i]) shake(e); }); SND.near(hits / 5); $('askSmall').textContent = hits ? `${hits} von 5 ${hits === 1 ? 'steht' : 'stehen'} schon richtig. Noch ein Versuch` : 'Noch steht nichts richtig. Ein Versuch bleibt'; move($('askSmall'), [{ opacity: 0 }, { opacity: 1 }], 300); return; }
+  const old = new Map(kids.map(e => [e, e.getBoundingClientRect().top])), good = new Set(row.filter((x, i) => x === right[i]).map(x => x.id)); run.row = right; $('sort').className = 'done'; $('check').hidden = true; finish(hits === 5, hits < 5 ? `${hits} von 5 standen richtig` : '');
+  for (const x of right) { const e = $('sort').querySelector(`[data-id="${x.id}"]`); e.className = good.has(x.id) ? 'ok' : 'no'; e.querySelector('small').textContent = about(x.y) + YEAR(x.y); $('sort').append(e); }
+  for (const [e, y] of old) { const d = y - e.getBoundingClientRect().top; if (Math.abs(d) > 1) move(e, [{ transform: `translateY(${d}px)` }, { transform: 'none' }], 620); }
+};
 
 function finish(ok, extra) {
   const { p, c } = run, m = c.m; if (run.done) return; run.done = true;
   const gain = ok ? worth(p) + (run.hit ? 2 : 0) : 0; run.hit = false; run.won = (run.won || 0) + gain; save.coins.e += gain;
   run.res.push({ p, ok, t: run.tries.length }); if (ok) { earn(gain); SND.ok(); } else SND.no();
   if (run.day) { const D = save.day; D.res.push([ok, run.tries.length]); if (D.res.length === 5 && D.last !== run.day) { const gap = run.day - D.last - 1, kept = D.last && gap <= guards(); if (kept && gap) { save.shop.u += gap; run.kept = true; } D.streak = kept ? D.streak + 1 : 1; D.last = run.day; run.extra = 5 + Math.min(10, D.streak); save.coins.e += run.extra; run.won += run.extra; } D.won = run.won; }
-  learn(p, ok && (m !== 'g' || run.tries.length <= 4 && !run.tips));
-  for (const b of $('opts').children) if (b.dataset.id === p.id) { b.className = 'ok'; if (ok) pulse(b); } else if (b.className === 'no') shake(b);
+  learn(p, ok && (m !== 'g' || run.tries.length <= 4 && !run.tips)); if (m === 'r' && ok) for (const x of run.row) if (x !== p) learn(x, true);
+  for (const b of $('opts').children) if (b.dataset.id === run.sol.id) { b.className = 'ok'; if (ok) pulse(b); } else if (b.className === 'no') shake(b);
   $('opts').className = 'done'; if (!$('pic').hidden) (ok ? pulse : shake)($('pic').firstElementChild);
   if (m === 'w') $('askSmall').textContent = ok ? 'Gut geschätzt' : 'Das war das Jahr';
   if (m === 'g') { $('askSmall').textContent = ''; blur($('pic').firstElementChild, p, 0); $('tries').hidden = true; stage(false); $('play').classList.remove('hint'); }
   if (m === 'h') { L.pins.push(...near(run.year, 3).map(x => ({ y: x.y, text: x.n, col: G.c.mute, ink: G.c.bg }))); L.ask(); }
   if (m === 'e' && !$('askBig').textContent) { $('askBig').textContent = about(p.y) + YEAR(p.y); $('askBig').hidden = false; $('askSmall').textContent = ''; }
   $('guess').blur(); $('giveup').hidden = $('tip').hidden = $('typing').hidden = $('dialer').hidden = true; $('foot').hidden = $('msg').hidden = $('next').hidden = false; $('play').classList.add('done');
-  const name = m === 'w' ? about(p.y) + YEAR(p.y) : p.n, sub = p.x || `${O[p.o].list}, ${terms(p)}`;
-  $('msg').innerHTML = `<b class="${ok ? 'g' : 'r'}">${ok ? 'Richtig' : 'Leider nein'}: ${esc(name)}${gain ? `<em aria-label="${word(gain)}">+${gain}<i class="coin"></i></em>` : ''}</b>${extra ? `<span>${esc(extra)}</span>` : ''}<span class="fact">${esc(sub)}${p.b !== undefined ? ` (${esc(life(p))})` : ''}</span>`;
+  if (m === 'r') $('askSmall').textContent = 'Von früh nach spät';
+  if (m === 'q' && run.sol.i !== undefined) { $('pic').hidden = false; $('pic').innerHTML = ''; $('pic').append(shot(run.sol, run.sol.n)); $('opts').hidden = true; $('play').classList.remove('bare'); pop($('pic').firstElementChild); }
+  if (m === 'z') { const n = shared(p, run.mate), t = n >= 0 ? `${n} gemeinsame ${n === 1 ? 'Jahr' : 'Jahre'}` : `${jahre(-n)} lagen dazwischen`; extra = c.d ? `${run.mate.n} und ${p.n}: ${t}` : ''; run.say = c.d ? run.sol.n : `${run.sol.n}, ${t}`; }
+  const name = m === 'r' ? 'alle fünf' : m === 'z' ? run.say : m === 'q' ? run.sol.n : m === 'w' ? about(p.y) + YEAR(p.y) : p.n, sub = p.x || `${O[p.o].list}, ${terms(p)}`;
+  $('msg').innerHTML = `<b class="${ok ? 'g' : 'r'}">${ok ? 'Richtig' : 'Leider nein'}${m === 'r' && !ok ? '' : `: ${esc(name)}`}${gain ? `<em aria-label="${word(gain)}">+${gain}<i class="coin"></i></em>` : ''}</b>${extra ? `<span>${esc(extra)}</span>` : ''}${m === 'z' ? lives([p, run.mate]) : m === 'r' ? '<span class="fact">Tippe auf ein Ereignis, um mehr zu erfahren</span>' : `<span class="fact">${esc(sub)}${p.b !== undefined ? ` (${esc(life(p))})` : ''}</span>`}`;
   rise([$('msg'), $('next')], 60, 16); $('next').textContent = run.i + 1 < run.q.length ? 'Weiter' : 'Ergebnis ansehen'; $('bar').firstElementChild.style.width = (run.i + 1) / run.q.length * 100 + '%';
 }
 // Was geschah ungefähr zur selben Zeit?
 const near = (y, n) => E.filter(x => Math.abs(Line.pos(x.y) - Line.pos(y)) < 190 && x.y !== y).sort((a, b) => Math.abs(a.y - y) - Math.abs(b.y - y)).slice(0, n);
 function next() { clearTimeout(auto); if (!run?.done || run.done === 'gone') return; run.done = 'gone';
   if (++run.i >= run.q.length) return end(); const r = run;
-  const out = [$('ask'), $('pic'), $('opts'), $('foot')].filter(e => !e.hidden).map(e => move(e, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${e.id === 'pic' ? -70 : 0}px)` }], 160, { easing: 'ease-in', fill: 'both' }));
+  const out = [$('ask'), $('pic'), $('order'), $('opts'), $('foot')].filter(e => !e.hidden).map(e => move(e, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${e.id === 'pic' ? -70 : 0}px)` }], 160, { easing: 'ease-in', fill: 'both' }));
   Promise.all(out.map(a => a.done)).then(() => { out.forEach(a => a.cancel()); if (run === r) question(); });
 }
 
@@ -378,7 +447,7 @@ $('fix').onclick = fix; for (const b of document.querySelectorAll('#dialer [data
 $('form').onsubmit = e => {
   e.preventDefault(); if (!run || run.done) return; const { p, c } = run, text = $('guess').value; if (!text.trim()) return;
   if (c.m === 'g') { const hit = read(text, P, names) || suggest(text).slice(0, 1); if (hit[0]) guess(hit[0]); else { $('askSmall').textContent = 'Diese Person kenne ich nicht. Prüfe die Schreibweise.'; $('guess').select(); } return; }
-  const list = c.m === 'h' ? H.filter(x => x.o === p.o) : P, ok = (read(text, list, names) || []).includes(p); finish(ok, ok ? '' : `Deine Antwort: ${text.trim()}`);
+  const list = c.m === 'h' ? H.filter(x => x.o === p.o) : P, ok = (read(text, list, names) || []).includes(run.sol); finish(ok, ok ? '' : `Deine Antwort: ${text.trim()}`);
 };
 function suggest(text) {
   const q = norm(text); if (!q) return []; const used = new Set(run.tries.map(t => t.id)), rank = p => Math.min(...names(p).map((k, i) => k.startsWith(q) ? (i ? 1 : 0) : q.length > 2 && k.includes(q) ? 2 : 9));
@@ -488,18 +557,38 @@ $('buy').onclick = () => {
 };
 
 // ---- Album: alles, was man schon richtig hatte ----
-const got = p => ['p', 'g', 'w', 'e', 'h'].some(m => save.know[m + ':' + p.id] > 0), born = p => p.o ? p.r[0][0] : p.y ?? p.b;
+const got = p => 'pgwehrzq'.split('').some(m => save.know[m + ':' + p.id] > 0), born = p => p.by ? BY.get(p.by).b : p.o ? p.r[0][0] : p.y ?? p.b;
+const sure = p => 'pgwehrzq'.split('').some(m => save.know[m + ':' + p.id] > 0 && level(m + ':' + p.id) >= 3); // Goldrahmen: an drei verschiedenen Tagen gekonnt
+const ids = t => () => t.split(' ').map(i => BY.get(i)).filter(Boolean), office = o => () => H.filter(p => p.o === o);
+const SETS = [['kanzler', 'Alle Bundeskanzler', office('kanzler')], ['mauer', 'Deutsche Teilung', ids('e-luftbruecke e-grundgesetz e-mauerbau e-kniefall e-mauerfall e-einheit adenauer brandt')], ['weltall', 'Griff nach den Sternen', ids('kopernikus galilei kepler hawking gagarin tereschkowa armstrong e-sputnik e-mond e-schwarzesloch')], ['maler', 'Große Künstler', ids('leonardo michelangelo raffael duerer rembrandt merian vangogh picasso kahlo')],
+  ['musik', 'Musik', ids('bach mozart beethoven wagner clara piaf elvis lennon bowie jackson madonna swift')], ['dichter', 'Dichter und Erzähler', ids('homer dante shakespeare goethe schiller austen heine grimm kafka rowling')], ['denker', 'Denker', ids('buddha konfuzius sokrates platon aristoteles descartes voltaire kant hegel marx nietzsche')], ['sport', 'Sport', () => P.filter(p => p.g === 'sp')],
+  ['usa', 'Präsidenten der USA', office('usa')], ['rom', 'Römische Kaiser', office('rom')], ['preussen', 'Könige von Preußen', office('preussen')], ['antike', 'Köpfe der Antike', () => P.filter(p => p.b < 400)], ['entdecker', 'Entdecker und Erfinder', () => P.filter(p => p.g === 'en')], ['wissen', 'Wissenschaft', () => P.filter(p => p.g === 'wi')], ['frauen', 'Frauen der Geschichte', () => P.filter(p => p.s === 'w')],
+  ['kriege', 'Kriege und Schlachten', () => E.filter(p => p.k === 'k')], ['schritte', 'Große Entdeckungen', () => E.filter(p => p.k === 'e')], ['zitate', 'Alle Zitate', () => Q]].map(([id, n, f]) => ({ id, n, get list() { return this.l ??= f(); }, get pay() { return Math.max(15, Math.round(this.list.length * 2.5 / 5) * 5); } }));
+const paid = s => save.know['s:' + s.id] > 0, ready = s => !paid(s) && s.list.every(got);
+let set = null; // geöffnetes Set
+const tile = p => { const b = document.createElement('button'), ok = got(p); b.className = ok ? sure(p) ? 'gold' : '' : 'shut'; b.innerHTML = ok ? `${thumb(p)}<span>${esc(p.n)}</span>` : '<i class="th txt">?</i><span>Noch geheim</span>'; b.onclick = ok ? () => info(p) : () => shake(b); return b; };
 function album(first) {
-  const l = [...{ p: P, e: E, h: H }[cfg().al]].sort((a, b) => born(a) - born(b)), n = l.filter(got).length;
-  choose('atabs', [['p', 'Personen'], ['e', 'Ereignisse'], ['h', 'Herrscher']], 'al', () => album());
-  $('albumNum').textContent = `${n} von ${l.length}`; const box = $('cards'); box.innerHTML = ''; let era = '', sec;
-  for (const p of l) { const y = born(p), e = Line.ERA.find(x => y >= x[1] && y < x[2])[0]; if (e !== era) { era = e; const h = document.createElement('h3'); h.textContent = e; sec = document.createElement('div'); sec.className = 'grid'; box.append(h, sec); }
-    const b = document.createElement('button'), ok = got(p); b.className = ok ? '' : 'shut'; b.innerHTML = ok ? `${thumb(p)}<span>${esc(p.n)}</span>` : '<i class="th txt">?</i><span>Noch geheim</span>'; if (ok) b.onclick = () => info(p); else b.onclick = () => shake(b); sec.append(b); }
+  const t = cfg().al, box = $('cards'), l = t === 's' ? [] : [...{ p: P, e: E, h: H, q: Q }[t]].sort((a, b) => born(a) - born(b)); if (t !== 's') set = null;
+  choose('atabs', [['s', 'Sets'], ['p', 'Personen'], ['e', 'Ereignisse'], ['h', 'Herrscher'], ['q', 'Zitate']], 'al', () => { set = null; album(); });
+  { const on = $('atabs').querySelector('[aria-pressed=true]'); $('atabs').scrollTo({ left: on.offsetLeft - ($('atabs').clientWidth - on.offsetWidth) / 2, behavior: first || CALM ? 'auto' : 'smooth' }); }
+  box.innerHTML = ''; $('album').querySelector('h2').textContent = set ? set.n : 'Album'; $('atabs').hidden = !!set;
+  const grid = l => { const sec = document.createElement('div'); sec.className = 'grid'; for (const p of l) sec.append(tile(p)); return sec; };
+  if (set) { const l = [...set.list].sort((a, b) => born(a) - born(b)); $('albumNum').textContent = `${l.filter(got).length} von ${l.length}`; box.append(grid(l)); }
+  else if (t === 's') { $('albumNum').textContent = `${SETS.filter(paid).length} von ${SETS.length}`; for (const s of SETS) box.append(row(s)); }
+  else { $('albumNum').textContent = `${l.filter(got).length} von ${l.length}`; const tip = document.createElement('p'); tip.className = 'tip'; tip.textContent = 'Einen Goldrahmen bekommt, was du an drei verschiedenen Tagen gewusst hast.'; box.append(tip);
+    let era = ''; const by = new Map(); for (const p of l) { const y = born(p), e = Line.ERA.find(x => y >= x[1] && y < x[2])[0]; by.set(e, [...by.get(e) || [], p]); } for (const [e, x] of by) { const h = document.createElement('h3'); h.textContent = era = e; box.append(h, grid(x)); } }
   box.scrollTop = 0; if (!first) move(box, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 380);
 }
-$('cup').onclick = () => screen('album', () => { album(true); rise([$('album').querySelector('header'), $('atabs'), $('cards')], 50); }); $('albumBack').onclick = goHome;
+function row(s) {
+  const d = document.createElement('div'), l = s.list, n = l.filter(got).length, pics = [...l.filter(p => got(p) && p.t !== undefined), ...l.filter(p => !got(p))].slice(0, 3); d.className = 'set' + (paid(s) ? ' paid' : '');
+  d.innerHTML = `<button class="open"><span class="fan">${pics.map(p => got(p) ? thumb(p) : '<i class="th txt">?</i>').join('')}</span><span><b>${esc(s.n)}</b><small>${n} von ${l.length}${paid(s) ? ', geschafft' : `, Belohnung ${s.pay} Coins`}</small><u><i style="width:${n / l.length * 100}%"></i></u></span></button>`;
+  d.firstChild.onclick = () => { set = s; album(); };
+  if (ready(s)) { const b = document.createElement('button'); b.className = 'big'; b.innerHTML = `<i class="coin"></i>${s.pay} Coins abholen`; b.onclick = () => { if (!ready(s)) return; save.know['s:' + s.id] = NOW(); save.coins.e += s.pay; store(); SND.end(1); confetti(); album(true); }; d.append(b); }
+  return d;
+}
+$('cup').onclick = () => screen('album', () => { set = null; if (SETS.some(ready)) cfg().al = 's'; album(true); rise([$('album').querySelector('header'), $('atabs'), $('cards')], 50); }); $('albumBack').onclick = () => { if (set) { set = null; album(); } else goHome(); };
 function info(p) { part('facts'); $('shTitle').textContent = p.n; $('shSub').textContent = when(p); $('infoPic').innerHTML = ''; $('infoPic').hidden = p.i === undefined; if (p.i !== undefined) $('infoPic').append(shot(p, p.n)); $('infoText').textContent = p.x || ''; $('infoText').hidden = !p.x; sheet(); }
-$('infoClose').onclick = $('credClose').onclick = () => shut();
+$('infoClose').onclick = $('credClose').onclick = $('calClose').onclick = () => shut();
 $('credOpen').onclick = async () => { part('cred'); $('shTitle').textContent = 'Bildnachweise'; $('shSub').textContent = 'Bilder aus Wikimedia Commons, zugeschnitten und verkleinert'; const box = $('credList'); if (box.children.length) return;
   try { const l = await (await fetch('cred.json' + VER)).json(); for (const [n, a, li, u] of l) { const d = document.createElement('p'), k = document.createElement('a'); k.href = u; k.target = '_blank'; k.rel = 'noopener'; k.textContent = n; d.append(k, ` ${a ? a + ', ' : ''}${li}`); box.append(d); } } catch { box.textContent = 'Die Liste konnte nicht geladen werden.'; } };
 
@@ -519,7 +608,7 @@ function title() { const h = $('home').querySelector('h1'); h.textContent = 'His
 async function intro() {
   const h = title(), L = $('load'); home(); if (CALM) { L.hidden = true; if (stale) { stale = false; home(); } return; }
   const back = new Rewind($('rewind'), $('then'), ATLAS, ['gates', 'einstein', 'lincoln', 'napoleon', 'mozart', 'ludwig14', 'luther', 'dschingis', 'karlgross', 'nero', 'caesar', 'alexander', 'nofretete'].map(i => BY.get(i)).filter(p => p?.t !== undefined).map(p => ({ t: p.t, at: p.b })), G.c);
-  L.onclick = () => { back.stop = true; }; const ui = [$('coins'), $('cup'), $('info'), $('regions'), ...$('modes').children]; ui.forEach(e => e.style.opacity = 0); $('homeStage').style.opacity = 0;
+  L.onclick = () => { back.stop = true; }; const ui = [$('coins'), $('cup'), $('info'), $('today'), $('regions'), ...$('modes').children]; ui.forEach(e => e.style.opacity = 0); $('homeStage').style.opacity = 0;
   const a = h.getBoundingClientRect(), wide = h.scrollWidth && Math.min(a.width, (() => { const r = document.createRange(); r.selectNodeContents(h); return r.getBoundingClientRect().width; })()), s = Math.min(2, (innerWidth - 56) / wide), big = `translate(${innerWidth / 2 - a.left - wide * s / 2}px,${innerHeight * .14 - a.top}px) scale(${s})`;
   h.style.transformOrigin = '0 0'; h.style.transform = big; move(h, [{ opacity: 0 }, { opacity: 1 }], 260);
   await back.run(1300); h.style.transform = '';
@@ -532,7 +621,7 @@ async function intro() {
 (async () => {
   const get = async f => { const r = await fetch(f); if (!r.ok) throw Error(f + ' ' + r.status); return r.json(); };
   const [d, im] = await Promise.all([get('data.json' + VER), load('img/atlas.webp' + VER)]); if (!im) throw Error('Bilderbogen fehlt');
-  ({ p: P, e: E, h: H, o: O } = d); BY = new Map([...P, ...E, ...H].map(x => [x.id, x])); ATLAS = { im, s: 96, n: d.atlas[0], r: d.atlas[1] };
+  ({ p: P, e: E, h: H, o: O, q: Q, days: DAYS } = d); BY = new Map([...P, ...E, ...H, ...Q].map(x => [x.id, x])); ATLAS = { im, s: 96, n: d.atlas[0], r: d.atlas[1] };
   G = new Spiral(ATLAS); L = new Line(); L.pal = () => G.c; dress(); FX.onRun = on => { G.slow = on; if (!on) { G.pace = 0; G.ask(); } };
   // Laufende Runde überlebt ein Neuladen nach einem Update
   const hot = window.claude?.hot;

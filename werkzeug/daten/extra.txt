@@ -1,0 +1,127 @@
+0102|1492|Granada ergibt sich, die Reconquista in Spanien ist zu Ende
+0111|1922|Zum ersten Mal wird ein Mensch mit Insulin behandelt
+0112|2010|Ein schweres Erdbeben verwüstet Haiti
+0116|1920|In den USA beginnt die Prohibition, Alkohol ist nun verboten
+0123|1556|In China sterben bei einem Erdbeben mehrere Hunderttausend Menschen
+0126|1788|Die ersten britischen Siedler gründen eine Kolonie im heutigen Sydney
+0131|1958|Die USA starten mit Explorer 1 ihren ersten Satelliten
+0201|2003|Die Raumfähre Columbia zerbricht beim Rückflug zur Erde
+0203|1966|Die Sonde Luna 9 landet als erste weich auf dem Mond
+0206|1952|Elisabeth II. wird Königin von Großbritannien
+0207|1992|Der Vertrag von Maastricht begründet die Europäische Union
+0209|1964|Die Beatles treten in den USA in der Ed Sullivan Show auf
+0216|1923|Howard Carter öffnet die Grabkammer von Tutanchamun
+0220|1962|John Glenn umkreist als erster US-Amerikaner die Erde
+0226|1815|Napoleon flieht von der Insel Elba
+0228|1986|Schwedens Ministerpräsident Olof Palme wird in Stockholm ermordet
+0229|1940|Hattie McDaniel gewinnt als erste Schwarze einen Oscar
+0301|1872|Yellowstone wird der erste Nationalpark der Welt
+0304|1933|Franklin D. Roosevelt wird Präsident der USA
+0308|1917|In Russland beginnt die Februarrevolution
+0310|1876|Alexander Graham Bell führt das erste Telefongespräch
+0312|1938|Deutsche Truppen marschieren in Österreich ein
+0313|1781|Wilhelm Herschel entdeckt den Planeten Uranus
+0316|1926|Robert Goddard startet die erste Rakete mit flüssigem Treibstoff
+0318|1965|Alexei Leonow schwebt als erster Mensch frei im Weltraum
+0319|1932|In Sydney wird die Harbour Bridge eröffnet
+0321|1960|Beim Massaker von Sharpeville erschießt die Polizei in Südafrika 69 Menschen
+0323|1933|Der Reichstag beschließt das Ermächtigungsgesetz
+0325|1957|Die Römischen Verträge gründen die Europäische Wirtschaftsgemeinschaft
+0405|1722|Jakob Roggeveen erreicht die Osterinsel
+0407|1994|In Ruanda beginnt der Völkermord an den Tutsi
+0409|1865|General Lee kapituliert, der Amerikanische Bürgerkrieg geht zu Ende
+0411|1951|Präsident Truman entlässt General MacArthur im Koreakrieg
+0414|1865|Auf Abraham Lincoln wird in Washington geschossen
+0420|1902|Marie und Pierre Curie gewinnen reines Radiumchlorid
+0423|1516|In Bayern wird das Reinheitsgebot für Bier erlassen
+0424|1990|Das Hubble-Weltraumteleskop startet ins All
+0428|1789|Auf der Bounty meutert die Mannschaft gegen Kapitän Bligh
+0501|1851|In London öffnet die erste Weltausstellung
+0510|1933|Studenten verbrennen in Berlin Bücher
+0511|1949|Israel wird Mitglied der Vereinten Nationen
+0514|1948|David Ben-Gurion ruft den Staat Israel aus
+0515|1955|Der Staatsvertrag macht Österreich wieder unabhängig
+0516|1966|In China beginnt die Kulturrevolution
+0517|1990|Homosexualität gilt für die WHO nicht mehr als Krankheit
+0525|1977|„Krieg der Sterne“ kommt in die Kinos
+0526|1828|In Nürnberg taucht der rätselhafte Kaspar Hauser auf
+0528|1987|Mathias Rust landet mit einem Kleinflugzeug in Moskau
+0531|1911|Der Rumpf der Titanic läuft in Belfast vom Stapel
+0602|1953|Elisabeth II. wird in London gekrönt
+0605|1947|George Marshall stellt seinen Plan für den Wiederaufbau Europas vor
+0613|1886|König Ludwig II. von Bayern ertrinkt im Starnberger See
+0617|1953|In der DDR schlagen sowjetische Panzer den Volksaufstand nieder
+0619|1865|In Texas erfahren die letzten Versklavten von ihrer Freiheit
+0620|1948|Die D-Mark wird in Westdeutschland eingeführt
+0621|1919|Die deutsche Flotte versenkt sich in Scapa Flow selbst
+0622|1941|Deutschland überfällt die Sowjetunion
+0627|1954|In Obninsk geht das erste Atomkraftwerk ans Stromnetz
+0629|1995|Die Raumfähre Atlantis koppelt zum ersten Mal an die Station Mir an
+0630|1934|Hitler lässt beim „Röhm-Putsch“ politische Gegner ermorden
+0702|1900|Der erste Zeppelin steigt über dem Bodensee auf
+0707|2005|Bei Anschlägen in London sterben mehr als 50 Menschen
+0708|1497|Vasco da Gama bricht in Lissabon zur Fahrt nach Indien auf
+0709|1816|Argentinien erklärt sich für unabhängig
+0711|1995|In Srebrenica beginnt der Völkermord an den Bosniaken
+0722|1933|Wiley Post vollendet den ersten Alleinflug um die Welt
+0723|1952|In Ägypten stürzen Offiziere König Faruk
+0725|1978|Louise Brown kommt als erstes „Retortenbaby“ zur Welt
+0726|1956|Ägypten verstaatlicht den Sueskanal
+0727|1953|Ein Waffenstillstand beendet die Kämpfe im Koreakrieg
+0801|1936|In Berlin beginnen die Olympischen Spiele
+0803|1492|Kolumbus bricht in Spanien zu seiner ersten Reise auf
+0807|1974|Philippe Petit balanciert auf einem Seil zwischen den Türmen des World Trade Center
+0809|1945|Über Nagasaki wird die zweite Atombombe abgeworfen
+0811|1919|Die Weimarer Verfassung wird unterzeichnet
+0812|1981|IBM stellt seinen ersten Personal Computer vor
+0814|1980|Auf der Lenin-Werft in Danzig beginnt der Streik um Lech Wałęsa
+0820|1968|Truppen des Warschauer Pakts beenden den Prager Frühling
+0822|1864|Die erste Genfer Konvention schützt Verwundete im Krieg
+0823|1939|Deutschland und die Sowjetunion schließen den Hitler-Stalin-Pakt
+0906|1522|Die Victoria kehrt nach der ersten Weltumsegelung nach Spanien zurück
+0915|1935|Die Nationalsozialisten erlassen die Nürnberger Gesetze
+0919|1991|Wanderer finden in den Alpen die Gletschermumie Ötzi
+0922|1862|Lincoln kündigt die Befreiung der Versklavten an
+0925|1513|Balboa erblickt als erster Europäer den Pazifik von Amerika aus
+0926|1983|Stanislaw Petrow erkennt einen Fehlalarm und verhindert womöglich einen Atomkrieg
+0927|1825|In England fährt die erste öffentliche Eisenbahn mit Dampflok
+0930|1938|Das Münchner Abkommen spaltet die Tschechoslowakei
+1001|1949|Mao ruft die Volksrepublik China aus
+1006|1973|Mit einem Angriff auf Israel beginnt der Jom-Kippur-Krieg
+1011|1962|Papst Johannes XXIII. eröffnet das Zweite Vatikanische Konzil
+1017|1989|Ein Erdbeben erschüttert San Francisco
+1019|1781|Die Briten kapitulieren in Yorktown vor George Washington
+1020|1973|Das Opernhaus in Sydney wird eröffnet
+1022|1797|Der erste Mensch springt mit einem Fallschirm aus großer Höhe
+1026|1863|In London wird der Fußballverband FA gegründet
+1029|1923|Die Türkei wird Republik
+1030|1961|Die Sowjetunion zündet die stärkste Bombe aller Zeiten
+1103|1957|Die Hündin Laika fliegt als erstes Lebewesen in eine Erdumlaufbahn
+1104|1995|Israels Ministerpräsident Jitzchak Rabin wird ermordet
+1105|1605|In London fliegt die Pulververschwörung von Guy Fawkes auf
+1106|1860|Abraham Lincoln wird zum Präsidenten der USA gewählt
+1108|1923|In München beginnt der Hitlerputsch
+1112|1918|Frauen in Deutschland erhalten das Wahlrecht
+1113|2015|Bei Anschlägen in Paris sterben 130 Menschen
+1116|1945|Die UNESCO wird gegründet
+1118|1978|In Jonestown sterben mehr als 900 Mitglieder einer Sekte
+1119|1863|Lincoln hält seine berühmte Rede in Gettysburg
+1120|1945|In Nürnberg beginnt der Prozess gegen die Hauptkriegsverbrecher
+1127|1095|Papst Urban II. ruft zum ersten Kreuzzug auf
+1128|1520|Magellan erreicht den Pazifischen Ozean
+1201|1955|Rosa Parks bleibt im Bus sitzen und wird verhaftet
+1202|1804|Napoleon krönt sich in Paris zum Kaiser
+1203|1967|Christiaan Barnard verpflanzt zum ersten Mal ein menschliches Herz
+1204|1872|Das Segelschiff Mary Celeste treibt verlassen auf dem Atlantik
+1206|1917|Finnland erklärt sich für unabhängig
+1209|1905|In Frankreich werden Kirche und Staat getrennt
+1212|1901|Marconi empfängt das erste Funksignal über den Atlantik
+1220|1989|Die USA marschieren in Panama ein
+1221|1913|Das erste Kreuzworträtsel erscheint in einer New Yorker Zeitung
+1222|1989|Das Brandenburger Tor in Berlin wird wieder geöffnet
+1228|1895|Die Brüder Lumière zeigen in Paris Filme vor zahlendem Publikum
+1230|1922|Die Sowjetunion wird gegründet
+1231|1999|Boris Jelzin tritt zurück, Wladimir Putin übernimmt
+0114|1900|Puccinis Oper „Tosca“ wird in Rom uraufgeführt
+0329|1974|Mariner 10 fliegt als erste Raumsonde am Merkur vorbei
+0721|1969|Nach deutscher Zeit betritt Neil Armstrong in dieser Nacht den Mond

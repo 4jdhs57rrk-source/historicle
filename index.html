@@ -22,6 +22,7 @@
   <header><h1 aria-label="Historicle"></h1><button id="coins" class="purse"><i class="coin"></i><b></b></button><button id="cup" class="round" aria-label="Album"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.600-5-2-9-2v14c4 0 7 .4 9 2 2-1.600 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/></svg></button><button id="info" class="round" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M3 7h9M20 7h1M3 17h1M12 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
   <div class="stage" id="homeStage"></div>
   <div id="panel">
+    <button id="today" hidden></button>
     <div id="regions" role="group" aria-label="Epoche"></div>
     <div id="modes" role="group" aria-label="Spielart"></div>
   </div>
@@ -42,6 +43,7 @@
   <div id="tries"></div>
   <div class="stage" id="playStage"></div>
   <div id="dialer"><div><button class="round" data-n="-10" aria-label="10 Jahre früher">−10</button><button class="round" data-n="-1" aria-label="1 Jahr früher">−1</button><output id="year"></output><button class="round" data-n="1" aria-label="1 Jahr später">+1</button><button class="round" data-n="10" aria-label="10 Jahre später">+10</button></div><button class="big" id="fix">Festlegen</button></div>
+  <div id="order" hidden><div id="sort" role="group" aria-label="Ereignisse, mit dem Finger oder den Pfeiltasten verschieben"></div><button class="big" id="check">Prüfen</button></div>
   <div id="opts"></div>
   <div id="foot" aria-live="polite"><p id="msg"></p><button class="big" id="next">Weiter</button><div id="help"><button class="plain" id="tip"><span id="tipName"></span><span class="cost"><i class="coin"></i>10</span></button><button class="plain" id="giveup">Auflösen</button></div></div>
 </main>
@@ -79,6 +81,7 @@
       <button class="big" id="start">Los geht’s</button>
     </div>
     <div id="facts" hidden><div id="infoPic"></div><p id="infoText"></p><button class="plain" id="infoClose">Schließen</button></div>
+    <div id="cal" hidden><div id="calList" class="roll"></div><button class="plain" id="calClose">Schließen</button></div>
     <div id="cred" hidden><div id="credList" class="roll"></div><button class="plain" id="credClose">Schließen</button></div>
     <div id="about">
       <div><b>Aussehen</b><div class="seg" id="theme" role="group" aria-label="Aussehen"></div></div>

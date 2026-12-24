@@ -1,0 +1,187 @@
+ramses|Ramses II.||-1303|-1213|m|po|1||Pharao, der den Tempel von Abu Simbel bauen ließ|Ramses
+nofretete|Nofretete||-1370|-1330|w|po|1||Königin von Ägypten, ihre Büste steht in Berlin|Nefertiti
+tutanchamun|Tutanchamun||-1341|-1323|m|po|1||Junger Pharao, dessen Grab 1922 fast unberührt gefunden wurde|Tut
+homer|Homer||-800|-700|m|ku|||Dichter, dem Ilias und Odyssee zugeschrieben werden|
+buddha|Buddha|Siddhartha Gautama|-563|-483|m|de|1||Begründer des Buddhismus|Siddhartha Gautama;Siddhartha
+konfuzius|Konfuzius||-551|-479|m|de|||Chinesischer Philosoph, der Respekt und Ordnung lehrte|
+perikles|Perikles||-490|-429|m|po|||Staatsmann Athens, ließ die Akropolis ausbauen|
+sokrates|Sokrates||-469|-399|m|de|1||Philosoph in Athen, zum Trinken des Giftbechers verurteilt|
+platon|Platon||-428|-348|m|de|||Schüler von Sokrates und Gründer der Akademie in Athen|Plato
+aristoteles|Aristoteles||-384|-322|m|de|1||Philosoph und Lehrer Alexanders des Großen|
+alexander|Alexander der Große||-356|-323|m|po|1||Eroberte ein Reich von Griechenland bis Indien|Alexander
+archimedes|Archimedes||-287|-212|m|wi|||Mathematiker aus Syrakus, berühmt für den Ruf „Heureka“|
+hannibal|Hannibal||-247|-183|m|po|||Feldherr aus Karthago, zog mit Elefanten über die Alpen|
+cicero|Cicero|Marcus Tullius Cicero|-106|-43|m|po|||Berühmtester Redner Roms und Konsul|
+caesar|Gaius Julius Caesar||-100|-44|m|po|1||Römischer Feldherr und Diktator, an den Iden des März ermordet|Caesar;Cäsar;Julius Caesar;Julius Cäsar
+kleopatra|Kleopatra|Kleopatra VII.|-69|-30|w|po|1||Letzte Königin des ptolemäischen Ägypten|Cleopatra;Kleopatra VII
+augustus|Augustus||-63|14|m|po|1||Erster römischer Kaiser|Octavian;Oktavian
+nero|Nero||37|68|m|po|1||Römischer Kaiser während des großen Brandes von Rom|
+marcaurel|Marc Aurel|Mark Aurel|121|180|m|po|||Römischer Kaiser und Philosoph|Mark Aurel;Marcus Aurelius
+konstantin|Konstantin der Große||270|337|m|po|||Römischer Kaiser, der das Christentum förderte|Konstantin
+justinian|Justinian I.||482|565|m|po|||Kaiser in Konstantinopel, ließ die Hagia Sophia bauen|Justinian
+karlgross|Karl der Große||747|814|m|po|1|1|König der Franken, im Jahr 800 zum Kaiser gekrönt|Karl der Grosse;Charlemagne
+otto|Otto I.|Otto I. (HRR)|912|973|m|po||1|Besiegte die Ungarn auf dem Lechfeld, 962 zum Kaiser gekrönt|Otto der Große;Otto
+hildegard|Hildegard von Bingen||1098|1179|w|de||1|Äbtissin, Heilkundige und Komponistin|Hildegard
+barbarossa|Friedrich Barbarossa|Friedrich I. (HRR)|1122|1190|m|po||1|Stauferkaiser mit rotem Bart, starb auf dem Dritten Kreuzzug|Barbarossa;Friedrich I
+saladin|Saladin||1137|1193|m|po|||Sultan, der 1187 Jerusalem eroberte|
+dschingis|Dschingis Khan||1162|1227|m|po|1||Gründer des Mongolischen Reiches|Dschinghis Khan;Genghis Khan;Tschingis Khan
+aquin|Thomas von Aquin||1225|1274|m|de|||Wichtigster Theologe des Mittelalters|
+polo|Marco Polo||1254|1324|m|en|1||Händler aus Venedig, der von seiner Reise nach China berichtete|Polo
+dante|Dante Alighieri||1265|1321|m|ku|||Dichter der Göttlichen Komödie|Dante
+jeanne|Jeanne d’Arc||1412|1431|w|po|1||Französische Nationalheldin, als Ketzerin verbrannt|Johanna von Orleans;Jeanne d Arc
+isabella|Isabella I. von Kastilien|Isabella I. (Kastilien)|1451|1504|w|po|||Königin, die die Fahrt des Kolumbus unterstützte|Isabella;Isabella von Kastilien
+lorenzo|Lorenzo de’ Medici|Lorenzo il Magnifico|1449|1492|m|po|||Herr von Florenz und Förderer der Künste|Medici;Lorenzo il Magnifico
+kolumbus|Christoph Kolumbus||1451|1506|m|en|1||Seefahrer, der 1492 Amerika erreichte|Columbus;Christopher Columbus
+leonardo|Leonardo da Vinci||1452|1519|m|ku|1||Maler der Mona Lisa, Forscher und Erfinder|da Vinci;Leonardo
+gama|Vasco da Gama||1469|1524|m|en|||Fand den Seeweg nach Indien|da Gama
+erasmus|Erasmus von Rotterdam||1466|1536|m|de|||Humanist und Gelehrter|Erasmus
+duerer|Albrecht Dürer||1471|1528|m|ku||1|Maler aus Nürnberg, berühmt für Selbstbildnisse und den Feldhasen|Dürer
+kopernikus|Nikolaus Kopernikus||1473|1543|m|wi|1||Stellte die Sonne in die Mitte des Planetensystems|Copernicus
+michelangelo|Michelangelo||1475|1564|m|ku|1||Schuf den David und die Decke der Sixtinischen Kapelle|Michelangelo Buonarroti
+magellan|Ferdinand Magellan||1480|1521|m|en|||Leitete die erste Weltumsegelung|Magellan
+raffael|Raffael||1483|1520|m|ku|||Maler der Renaissance, malte die Sixtinische Madonna|Raffaello;Raphael
+luther|Martin Luther||1483|1546|m|de|1|1|Löste mit seinen 95 Thesen die Reformation aus|Luther
+heinrich8|Heinrich VIII.|Heinrich VIII. (England)|1491|1547|m|po|1||König von England mit sechs Ehefrauen|Heinrich der Achte;Henry VIII
+karl5|Karl V.|Karl V. (HRR)|1500|1558|m|po||1|Kaiser, in dessen Reich die Sonne nicht unterging|Karl der Fünfte
+elisabeth1|Elisabeth I.||1533|1603|w|po|1||Königin von England, die nie heiratete|Elisabeth die Erste;Elizabeth I;Queen Elizabeth I
+galilei|Galileo Galilei||1564|1642|m|wi|1||Entdeckte mit dem Fernrohr vier Monde des Jupiter|Galilei;Galileo
+shakespeare|William Shakespeare||1564|1616|m|ku|1||Dichter von Romeo und Julia und Hamlet|Shakespeare
+kepler|Johannes Kepler||1571|1630|m|wi||1|Erkannte, dass Planeten auf Ellipsen kreisen|Kepler
+wallenstein|Wallenstein||1583|1634|m|po||1|Feldherr im Dreißigjährigen Krieg|
+descartes|René Descartes||1596|1650|m|de|||Philosoph: „Ich denke, also bin ich“|Descartes
+cromwell|Oliver Cromwell||1599|1658|m|po|||Machte England für kurze Zeit zur Republik|Cromwell
+rembrandt|Rembrandt van Rijn||1606|1669|m|ku|||Niederländischer Maler der Nachtwache|Rembrandt
+ludwig14|Ludwig XIV.||1638|1715|m|po|1||Der Sonnenkönig, Bauherr von Versailles|Sonnenkönig;Ludwig der Vierzehnte;Louis XIV
+newton|Isaac Newton||1643|1727|m|wi|1||Fand das Gesetz der Schwerkraft|Newton
+leibniz|Gottfried Wilhelm Leibniz||1646|1716|m|wi||1|Universalgelehrter, entwickelte die Differentialrechnung|Leibniz
+merian|Maria Sibylla Merian||1647|1717|w|wi||1|Naturforscherin und Malerin von Insekten|Merian
+peter|Peter der Große||1672|1725|m|po|||Zar, der Sankt Petersburg gründete|Peter I;Peter der Grosse
+bach|Johann Sebastian Bach||1685|1750|m|ku|1|1|Komponist und Thomaskantor in Leipzig|Bach
+voltaire|Voltaire||1694|1778|m|de|||Philosoph und Spötter der Aufklärung|
+franklin|Benjamin Franklin||1706|1790|m|po|||Gründervater der USA und Erfinder des Blitzableiters|Franklin
+friedrich2|Friedrich der Große|Friedrich II. (Preußen)|1712|1786|m|po|1|1|König von Preußen, genannt der Alte Fritz|Friedrich II;Alter Fritz;Friedrich der Grosse
+mariatheresia|Maria Theresia||1717|1780|w|po|1||Herrscherin von Österreich mit 16 Kindern|Maria Theresa
+kant|Immanuel Kant||1724|1804|m|de|1|1|Philosoph der Aufklärung aus Königsberg|Kant
+katharina|Katharina die Große||1729|1796|w|po|1||In Stettin geborene Zarin von Russland|Katharina II;Katharina die Grosse
+cook|James Cook||1728|1779|m|en|||Seefahrer, der den Pazifik kartierte|Cook
+washington|George Washington||1732|1799|m|po|1||Erster Präsident der USA|Washington
+watt|James Watt||1736|1819|m|en|||Verbesserte die Dampfmaschine entscheidend|Watt
+jefferson|Thomas Jefferson||1743|1826|m|po|||Hauptverfasser der amerikanischen Unabhängigkeitserklärung|Jefferson
+goethe|Johann Wolfgang von Goethe||1749|1832|m|ku|1|1|Dichter von Faust|Goethe
+marie|Marie-Antoinette||1755|1793|w|po|1||Königin von Frankreich, in der Revolution hingerichtet|Marie Antoinette
+mozart|Wolfgang Amadeus Mozart||1756|1791|m|ku|1||Komponist der Zauberflöte|Mozart
+robespierre|Maximilien de Robespierre||1758|1794|m|po|||Treibende Kraft der Schreckensherrschaft in Frankreich|Robespierre
+schiller|Friedrich Schiller||1759|1805|m|ku||1|Dichter von Die Räuber und Wilhelm Tell|Schiller
+humboldt|Alexander von Humboldt||1769|1859|m|wi||1|Naturforscher, der Südamerika bereiste|Humboldt
+napoleon|Napoleon Bonaparte||1769|1821|m|po|1||Kaiser der Franzosen, bei Waterloo endgültig besiegt|Napoleon;Bonaparte
+beethoven|Ludwig van Beethoven||1770|1827|m|ku|1|1|Komponist der 9. Sinfonie, im Alter taub|Beethoven
+hegel|Georg Wilhelm Friedrich Hegel||1770|1831|m|de||1|Wichtigster Philosoph des deutschen Idealismus|Hegel
+austen|Jane Austen||1775|1817|w|ku|||Autorin von Stolz und Vorurteil|Austen
+gauss|Carl Friedrich Gauß||1777|1855|m|wi||1|Mathematiker, war auf dem 10-Mark-Schein zu sehen|Gauß;Gauss
+bolivar|Simón Bolívar||1783|1830|m|po|||Befreite große Teile Südamerikas von Spanien|Bolivar
+grimm|Jacob Grimm||1785|1863|m|ku||1|Sammelte mit seinem Bruder Wilhelm Märchen|Grimm
+heine|Heinrich Heine||1797|1856|m|ku||1|Dichter der Loreley|Heine
+lincoln|Abraham Lincoln||1809|1865|m|po|1||US-Präsident im Bürgerkrieg, 1865 erschossen|Lincoln
+darwin|Charles Darwin||1809|1882|m|wi|1||Begründer der Evolutionstheorie|Darwin
+wagner|Richard Wagner||1813|1883|m|ku||1|Komponist des Rings des Nibelungen|Wagner
+bismarck|Otto von Bismarck||1815|1898|m|po|1|1|Erster Reichskanzler, genannt der Eiserne Kanzler|Bismarck
+marx|Karl Marx||1818|1883|m|de|1|1|Schrieb mit Engels das Kommunistische Manifest|Marx
+victoria|Königin Victoria|Victoria (Vereinigtes Königreich)|1819|1901|w|po|1||Britische Königin, nach der ein Zeitalter benannt ist|Victoria;Queen Victoria;Viktoria
+nightingale|Florence Nightingale||1820|1910|w|wi|||Begründerin der modernen Krankenpflege|Nightingale
+clara|Clara Schumann||1819|1896|w|ku||1|Pianistin und Komponistin aus Leipzig|Schumann
+franzjoseph|Kaiser Franz Joseph I.|Franz Joseph I.|1830|1916|m|po|||Kaiser von Österreich für fast 68 Jahre|Franz Joseph;Franz Joseph I;Franz Josef
+nobel|Alfred Nobel||1833|1896|m|wi|||Erfinder des Dynamits und Stifter der Nobelpreise|Nobel
+sisi|Kaiserin Elisabeth (Sisi)|Elisabeth von Österreich-Ungarn|1837|1898|w|po|1||Kaiserin von Österreich, in Genf ermordet|Sisi;Sissi;Elisabeth;Kaiserin Elisabeth;Elisabeth von Österreich
+bebel|August Bebel||1840|1913|m|po||1|Mitbegründer der Sozialdemokratie|Bebel
+koch|Robert Koch||1843|1910|m|wi||1|Entdeckte den Erreger der Tuberkulose|Koch
+nietzsche|Friedrich Nietzsche||1844|1900|m|de||1|Philosoph von Also sprach Zarathustra|Nietzsche
+benz|Carl Benz||1844|1929|m|en||1|Baute 1885 das erste praxistaugliche Auto|Karl Benz;Benz
+bertha|Bertha Benz||1849|1944|w|en||1|Machte 1888 die erste Fernfahrt mit einem Auto|
+roentgen|Wilhelm Conrad Röntgen||1845|1923|m|wi||1|Entdeckte die X-Strahlen und bekam den ersten Physik-Nobelpreis|Röntgen
+edison|Thomas Alva Edison||1847|1931|m|en|1||Erfinder des Phonographen, machte die Glühlampe alltagstauglich|Edison;Thomas Edison
+bell|Alexander Graham Bell||1847|1922|m|en|||Brachte das Telefon zur Marktreife|Bell;Graham Bell
+vangogh|Vincent van Gogh||1853|1890|m|ku|1||Maler der Sonnenblumen|van Gogh
+freud|Sigmund Freud||1856|1939|m|wi|1||Begründer der Psychoanalyse|Freud
+tesla|Nikola Tesla||1856|1943|m|wi|1||Pionier des Wechselstroms|Tesla
+wilhelm2|Kaiser Wilhelm II.|Wilhelm II. (Deutsches Reich)|1859|1941|m|po|1|1|Letzter deutscher Kaiser|Wilhelm II;Wilhelm der Zweite;Kaiser Wilhelm
+curie|Marie Curie||1867|1934|w|wi|1||Erhielt Nobelpreise in Physik und Chemie|Curie
+scott|Roald Amundsen||1872|1928|m|en|||Erreichte 1911 als Erster den Südpol|Amundsen
+gandhi|Mahatma Gandhi||1869|1948|m|po|1||Führte Indien gewaltlos in die Unabhängigkeit|Gandhi
+lenin|Lenin||1870|1924|m|po|1||Anführer der Oktoberrevolution|Wladimir Lenin
+luxemburg|Rosa Luxemburg||1871|1919|w|po||1|Sozialistin, 1919 in Berlin ermordet|Luxemburg
+churchill|Winston Churchill||1874|1965|m|po|1||Britischer Premierminister im Zweiten Weltkrieg|Churchill
+adenauer|Konrad Adenauer||1876|1967|m|po|1|1|Erster Bundeskanzler|Adenauer
+stalin|Josef Stalin||1878|1953|m|po|1||Diktator der Sowjetunion|Stalin
+meitner|Lise Meitner||1878|1968|w|wi|||Physikerin, die die Kernspaltung erklärte|Meitner
+einstein|Albert Einstein||1879|1955|m|wi|1|1|Physiker der Relativitätstheorie|Einstein
+atatuerk|Mustafa Kemal Atatürk||1881|1938|m|po|||Gründer der Republik Türkei|Atatürk;Mustafa Kemal
+picasso|Pablo Picasso||1881|1973|m|ku|1||Maler von Guernica|Picasso
+roosevelt|Franklin D. Roosevelt||1882|1945|m|po|||US-Präsident in Wirtschaftskrise und Zweitem Weltkrieg|Roosevelt;Franklin Delano Roosevelt
+kafka|Franz Kafka||1883|1924|m|ku|||Schriftsteller aus Prag, Autor von Die Verwandlung|Kafka
+chanel|Coco Chanel||1883|1971|w|ku|||Modeschöpferin des kleinen Schwarzen|Chanel
+chaplin|Charlie Chaplin||1889|1977|m|ku|1||Star des Stummfilms|Chaplin
+degaulle|Charles de Gaulle||1890|1970|m|po|||Führte das Freie Frankreich und gründete die Fünfte Republik|de Gaulle
+eisenhower|Dwight D. Eisenhower||1890|1969|m|po|||Oberbefehlshaber am D-Day und US-Präsident|Eisenhower
+mao|Mao Zedong||1893|1976|m|po|1||Gründer der Volksrepublik China|Mao;Mao Tse-tung
+earhart|Amelia Earhart||1897|1937|w|en|||Flog als erste Frau allein über den Atlantik|Earhart
+hitchcock|Alfred Hitchcock||1899|1980|m|ku|||Regisseur von Psycho und Die Vögel|Hitchcock
+dietrich|Marlene Dietrich||1901|1992|w|ku||1|Schauspielerin aus Der blaue Engel|Dietrich
+disney|Walt Disney||1901|1966|m|ku|1||Vater von Micky Maus|Disney
+kahlo|Frida Kahlo||1907|1954|w|ku|1||Mexikanische Malerin vieler Selbstbildnisse|Kahlo
+mutter|Mutter Teresa||1910|1997|w|de|1||Ordensfrau, die in Kalkutta den Ärmsten half|Mother Teresa;Teresa
+turing|Alan Turing||1912|1954|m|wi|||Knackte die Enigma und prägte die Informatik|Turing
+owens|Jesse Owens||1913|1980|m|sp|||Gewann 1936 in Berlin viermal Olympia-Gold|Owens
+brandt|Willy Brandt||1913|1992|m|po|1|1|Bundeskanzler, kniete 1970 in Warschau nieder|Brandt
+parks|Rosa Parks||1913|2005|w|po|||Blieb 1955 im Bus sitzen und löste damit einen Boykott aus|Parks
+piaf|Édith Piaf||1915|1963|w|ku|||Sängerin von Non, je ne regrette rien|Piaf
+kennedy|John F. Kennedy||1917|1963|m|po|1||US-Präsident, 1963 in Dallas erschossen|Kennedy;JFK
+mandela|Nelson Mandela||1918|2013|m|po|1||Erster schwarzer Präsident Südafrikas|Mandela
+schmidt|Helmut Schmidt||1918|2015|m|po||1|Bundeskanzler von 1974 bis 1982|Schmidt
+scholl|Sophie Scholl||1921|1943|w|po|1|1|Widerstandskämpferin der Weißen Rose|Scholl
+johannespaul|Johannes Paul II.||1920|2005|m|de|||Papst aus Polen|Karol Wojtyla
+thatcher|Margaret Thatcher||1925|2013|w|po|||Erste Premierministerin Großbritanniens, die Eiserne Lady|Thatcher
+malcolm|Malcolm X||1925|1965|m|po|||Kämpfer für die Rechte der Schwarzen in den USA|
+queen|Elisabeth II.||1926|2022|w|po|1||Über 70 Jahre Königin des Vereinigten Königreichs|Queen;Queen Elizabeth;Elisabeth die Zweite;Elizabeth II;Queen Elizabeth II
+monroe|Marilyn Monroe||1926|1962|w|ku|1||Schauspielerin und Ikone der 1950er|Monroe
+castro|Fidel Castro||1926|2016|m|po|1||Führte die Kubanische Revolution an|Castro
+che|Che Guevara||1928|1967|m|po|1||Revolutionär aus Argentinien|Guevara;Ernesto Guevara
+hepburn|Audrey Hepburn||1929|1993|w|ku|||Star aus Frühstück bei Tiffany|Hepburn
+king|Martin Luther King||1929|1968|m|po|1||Hielt die Rede „I Have a Dream“|King;Martin Luther King Jr
+annefrank|Anne Frank||1929|1945|w|ku|1|1|Schrieb ihr Tagebuch im Versteck in Amsterdam|Frank
+kohl|Helmut Kohl||1930|2017|m|po|1|1|Kanzler der Deutschen Einheit|Kohl
+armstrong|Neil Armstrong||1930|2012|m|en|1||Betrat 1969 als Erster den Mond|Armstrong
+gorbatschow|Michail Gorbatschow||1931|2022|m|po|1||Letzter Staatschef der Sowjetunion|Gorbatschow
+gagarin|Juri Gagarin||1934|1961|m|en|||Flog 1961 als erster Mensch ins All|Gagarin
+elvis|Elvis Presley||1935|1977|m|ku|1||Der King of Rock ’n’ Roll|Elvis;Presley
+dalai|Dalai Lama|Tenzin Gyatso|1935||m|de|||Religiöses Oberhaupt der Tibeter im Exil|Tenzin Gyatso
+tereschkowa|Walentina Tereschkowa||1937||w|en|||Flog 1963 als erste Frau ins All|Tereschkowa
+lennon|John Lennon||1940|1980|m|ku|||Mitgründer der Beatles|Lennon
+pele|Pelé||1940|2022|m|sp|||Dreimal Fußball-Weltmeister mit Brasilien|Pele
+ali|Muhammad Ali||1942|2016|m|sp|1||Boxweltmeister: „Schweben wie ein Schmetterling“|Ali;Cassius Clay
+hawking|Stephen Hawking||1942|2018|m|wi|1||Physiker, der schwarze Löcher erforschte|Hawking
+walesa|Lech Wałęsa||1943||m|po|||Anführer der Solidarność in Polen|Walesa
+beckenbauer|Franz Beckenbauer||1945|2024|m|sp||1|Weltmeister als Spieler und als Trainer|Beckenbauer
+bowie|David Bowie||1947|2016|m|ku|||Sänger von Heroes, entstanden in Berlin|Bowie
+clinton|Bill Clinton||1946||m|po|||US-Präsident von 1993 bis 2001|Clinton
+putin|Wladimir Putin||1952||m|po|1||Präsident Russlands, befahl 2022 den Angriff auf die Ukraine|Putin
+merkel|Angela Merkel||1954||w|po|1|1|Erste Bundeskanzlerin, 16 Jahre im Amt|Merkel
+gates|Bill Gates||1955||m|en|1||Mitgründer von Microsoft|Gates
+jobs|Steve Jobs||1955|2011|m|en|1||Mitgründer von Apple|Jobs
+bernerslee|Tim Berners-Lee||1955||m|wi|||Erfinder des World Wide Web|Berners-Lee
+jackson|Michael Jackson||1958|2009|m|ku|1||Der King of Pop|Jackson
+madonna|Madonna|Madonna (Künstlerin)|1958||w|ku|||Die Queen of Pop|
+merz|Friedrich Merz||1955||m|po||1|Seit 2025 Bundeskanzler|Merz
+diana|Prinzessin Diana|Diana, Princess of Wales|1961|1997|w|po|1||Starb 1997 bei einem Autounfall in Paris|Diana;Lady Di;Lady Diana
+obama|Barack Obama||1961||m|po|1||Erster schwarzer Präsident der USA|Obama
+trump|Donald Trump||1946||m|po|1||US-Präsident ab 2017 und wieder ab 2025|Trump
+rowling|J. K. Rowling|Joanne K. Rowling|1965||w|ku|||Autorin von Harry Potter|Rowling;Joanne K Rowling
+graf|Steffi Graf||1969||w|sp||1|Gewann 1988 den Golden Slam im Tennis|Graf
+schumacher|Michael Schumacher||1969||m|sp||1|Siebenmal Weltmeister in der Formel 1|Schumacher
+musk|Elon Musk||1971||m|en|1||Chef von Tesla und SpaceX|Musk
+selenskyj|Wolodymyr Selenskyj||1978||m|po|||Seit 2019 Präsident der Ukraine|Selenskyj;Selensky;Zelensky
+bolt|Usain Bolt||1986||m|sp|1||Lief 2009 in Berlin 100 Meter in 9,58 Sekunden|Bolt
+messi|Lionel Messi||1987||m|sp|1||Fußball-Weltmeister 2022 mit Argentinien|Messi
+ronaldo|Cristiano Ronaldo||1985||m|sp|1||Europameister 2016 mit Portugal|Ronaldo
+swift|Taylor Swift||1989||w|ku|1||Sängerin der Eras Tour|Swift
+malala|Malala Yousafzai||1997||w|po|||Jüngste Trägerin des Friedensnobelpreises|Malala
+greta|Greta Thunberg||2003||w|po|1||Begann 2018 den Schulstreik fürs Klima|Greta;Thunberg

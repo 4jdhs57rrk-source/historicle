@@ -1,0 +1,74 @@
+caesar|1|Die Würfel sind gefallen.|Am Fluss Rubikon, den er 49 v. Chr. mit seinem Heer überschritt|Die Würfel sind gefallen Caesar
+caesar|1|Ich kam, ich sah, ich siegte.|Nach seinem schnellen Sieg bei Zela, 47 v. Chr.|Veni vidi vici Zela
+cicero||O Zeiten, o Sitten!|In seiner Rede gegen den Verschwörer Catilina|O tempora, o mores Catilina
+sokrates|1|Ich weiß, dass ich nichts weiß.|Nach Platons Bericht zugeschrieben, so wörtlich steht es dort nicht|Ich weiß, dass ich nichts weiß
+aristoteles||Der Mensch ist von Natur aus ein politisches Lebewesen.|Aus seinem Werk „Politik“|zoon politikon Aristoteles
+archimedes|1|Störe meine Kreise nicht!|Der Legende nach zu dem Soldaten, der ihn 212 v. Chr. tötete|Störe meine Kreise nicht
+augustus||Varus, gib mir meine Legionen zurück!|Nach der Niederlage im Teutoburger Wald, so berichtet Sueton|gib mir meine Legionen zurück
+nero||Welch ein Künstler stirbt mit mir!|Kurz vor seinem Tod, so berichtet Sueton|Welch Künstler Nero Sueton
+luther|1|Hier stehe ich, ich kann nicht anders.|Überliefert vom Reichstag zu Worms 1521, so wörtlich nicht belegt|Hier stehe ich ich kann nicht anders
+galilei|1|Und sie bewegt sich doch!|Der Legende nach, nachdem er der Lehre von der bewegten Erde abschwören musste|Und sie bewegt sich doch
+descartes|1|Ich denke, also bin ich.|Grundsatz seiner Philosophie, 1637|Ich denke, also bin ich
+shakespeare|1|Sein oder Nichtsein, das ist hier die Frage.|Aus dem Drama „Hamlet“|Sein oder Nichtsein, das ist hier die Frage
+shakespeare||Etwas ist faul im Staate Dänemark.|Aus dem Drama „Hamlet“|faul im Staate Dänemark
+ludwig14|1|Der Staat bin ich.|Ihm zugeschrieben, gesagt hat er es vermutlich nie|L’État, c’est moi
+newton||Wenn ich weiter geblickt habe, so deshalb, weil ich auf den Schultern von Riesen stehe.|Aus einem Brief an Robert Hooke, 1676|auf den Schultern von Riesen Newton Hooke
+friedrich2||Jeder soll nach seiner Façon selig werden.|Zur Religionsfreiheit in Preußen, 1740|nach seiner Façon selig werden
+kant|1|Habe Mut, dich deines eigenen Verstandes zu bedienen!|Aus „Was ist Aufklärung?“, 1784|Habe Mut, dich deines eigenen Verstandes zu bedienen
+voltaire||Wir müssen unseren Garten bestellen.|Schluss seines Romans „Candide“|unseren Garten bestellen Candide
+franklin|1|Zeit ist Geld.|Aus seinen Ratschlägen für junge Kaufleute, 1748|Zeit ist Geld Benjamin Franklin
+jefferson||Wir halten diese Wahrheiten für selbstverständlich, dass alle Menschen gleich erschaffen sind.|Aus der Unabhängigkeitserklärung der USA, 1776|alle Menschen gleich erschaffen Unabhängigkeitserklärung Jefferson
+goethe|1|Das also war des Pudels Kern!|Aus „Faust“, als der Pudel sich als Mephisto entpuppt|des Pudels Kern
+goethe||Es irrt der Mensch, solang er strebt.|Aus „Faust“, Prolog im Himmel|Es irrt der Mensch
+goethe|1|Da steh ich nun, ich armer Tor! Und bin so klug als wie zuvor.|Aus „Faust“, Beginn der Tragödie|ich armer Tor
+schiller|1|Freude, schöner Götterfunken, Tochter aus Elysium.|Aus der „Ode an die Freude“, von Beethoven vertont|Freude, schöner Götterfunken
+schiller||Durch diese hohle Gasse muss er kommen.|Aus dem Drama „Wilhelm Tell“|Durch diese hohle Gasse muss er kommen
+schiller||Die Axt im Haus erspart den Zimmermann.|Aus dem Drama „Wilhelm Tell“|Die Axt im Haus erspart
+napoleon||Vom Erhabenen zum Lächerlichen ist es nur ein Schritt.|Nach dem gescheiterten Russlandfeldzug 1812|Vom Erhabenen zum Lächerlichen
+heine|1|Denk ich an Deutschland in der Nacht, dann bin ich um den Schlaf gebracht.|Aus dem Gedicht „Nachtgedanken“, 1844|Denk ich an Deutschland in der Nacht
+heine||Dort, wo man Bücher verbrennt, verbrennt man auch am Ende Menschen.|Aus der Tragödie „Almansor“, 1823|wo man Bücher verbrennt
+hegel||Das Wahre ist das Ganze.|Aus der „Phänomenologie des Geistes“, 1807|Das Wahre ist das Ganze
+grimm|1|Knusper, knusper, knäuschen, wer knuspert an meinem Häuschen?|Aus dem Märchen „Hänsel und Gretel“|Hänsel und Gretel Knusper
+lincoln|1|Die Regierung des Volkes, durch das Volk und für das Volk soll nicht von der Erde verschwinden.|Aus der Rede von Gettysburg, 1863|durch das Volk und für das Volk
+marx|1|Proletarier aller Länder, vereinigt euch!|Aus dem „Kommunistischen Manifest“, 1848 mit Friedrich Engels|Proletarier aller Länder, vereinigt euch
+marx||Die Religion ist das Opium des Volkes.|Aus der Kritik an Hegels Rechtsphilosophie, 1844|Opium des Volkes Marx
+bismarck|1|Nicht durch Reden und Majoritätsbeschlüsse werden die großen Fragen der Zeit entschieden, sondern durch Eisen und Blut.|Vor Abgeordneten in Berlin, 1862|Majoritätsbeschlüsse Eisen und Blut
+bebel||Diesem System keinen Mann und keinen Groschen!|Über den Staat und das Militär im Kaiserreich|keinen Mann und keinen Groschen
+nietzsche|1|Gott ist tot!|Aus „Die fröhliche Wissenschaft“, 1882|Gott ist tot
+nietzsche||Was mich nicht umbringt, macht mich stärker.|Aus „Götzen-Dämmerung“, 1889|Was mich nicht umbringt
+freud||Das Ich ist nicht Herr in seinem eigenen Haus.|Über die Macht des Unbewussten, 1917|Ich nicht Herr eigenen Haus Freud
+wilhelm2||Ich kenne keine Parteien mehr, ich kenne nur noch Deutsche.|Zu Beginn des Ersten Weltkriegs, 1914|Ich kenne keine Parteien mehr
+lenin||Kommunismus, das ist Sowjetmacht plus Elektrifizierung des ganzen Landes.|Über seine Pläne für Russland, 1920|Sowjetmacht plus Elektrifizierung
+luxemburg|1|Freiheit ist immer Freiheit der Andersdenkenden.|Aus ihrer Schrift über die Russische Revolution, 1918|Freiheit der Andersdenkenden
+einstein|1|Gott würfelt nicht.|Verkürzt aus seinen Briefen über die Quantenphysik|Gott würfelt nicht
+kafka||Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt.|Erster Satz der Erzählung „Die Verwandlung“, 1915|Gregor Samsa eines Morgens aus unruhigen Träumen
+kafka||Jemand musste Josef K. verleumdet haben.|Beginn des Romans „Der Process“|musste Josef K. verleumdet haben
+churchill|1|Ich habe nichts zu bieten als Blut, Mühsal, Tränen und Schweiß.|Seine erste Rede als Premierminister, 1940|Blut, Mühsal, Tränen und Schweiß
+churchill||Von Stettin an der Ostsee bis Triest an der Adria hat sich ein Eiserner Vorhang auf Europa herabgesenkt.|Rede in Fulton in den USA, 1946|Von Stettin an der Ostsee bis Triest an der Adria
+roosevelt|1|Das Einzige, was wir zu fürchten haben, ist die Furcht selbst.|Zu seinem Amtsantritt in der Weltwirtschaftskrise, 1933|zu fürchten haben ist die Furcht selbst
+mao||Die politische Macht kommt aus den Gewehrläufen.|Aus einer Rede von 1938|politische Macht Gewehrläufen Mao
+adenauer||Keine Experimente!|Motto seines Wahlkampfs 1957|Keine Experimente Adenauer 1957
+castro||Die Geschichte wird mich freisprechen.|Verteidigungsrede vor Gericht, 1953|Die Geschichte wird mich freisprechen
+gagarin||Los geht’s!|Beim Start zum ersten Raumflug eines Menschen, 1961|Pojechali Gagarin
+kennedy|1|Ich bin ein Berliner.|Vor dem Rathaus Schöneberg in West-Berlin, 1963|Ich bin ein Berliner
+kennedy|1|Fragt nicht, was euer Land für euch tun kann, fragt, was ihr für euer Land tun könnt.|Zu seinem Amtsantritt, 1961|was euer Land für euch tun kann
+king|1|Ich habe einen Traum.|Beim Marsch auf Washington, 1963|I Have a Dream
+mandela||Es ist ein Ideal, für das ich, wenn nötig, zu sterben bereit bin.|Vor Gericht im Rivonia-Prozess, 1964|Ideal zu sterben bereit Mandela Rivonia
+ali|1|Schwebe wie ein Schmetterling, stich wie eine Biene.|Über seinen Boxstil, 1964 vor dem Kampf gegen Sonny Liston|wie ein Schmetterling wie eine Biene Ali
+lennon||Wir sind jetzt beliebter als Jesus.|In einem Interview über die Beatles, 1966|Lennon Jesus Beatles populärer
+degaulle||Es lebe das freie Québec!|Bei einem Besuch in Montreal, 1967|Vive le Québec libre
+armstrong|1|Das ist ein kleiner Schritt für einen Menschen, ein riesiger Sprung für die Menschheit.|Beim Betreten des Mondes, 1969|kleiner Schritt für einen Menschen
+brandt|1|Wir wollen mehr Demokratie wagen.|Aus seiner ersten Regierungserklärung, 1969|mehr Demokratie wagen
+brandt||Jetzt wächst zusammen, was zusammengehört.|Zum Fall der Berliner Mauer, 1989|Jetzt wächst zusammen, was zusammengehört
+schmidt||Wer Visionen hat, sollte zum Arzt gehen.|Ihm zugeschrieben, später bestätigte er den Satz|Wer Visionen hat Arzt Helmut Schmidt
+thatcher||Die Dame lässt sich nicht umstimmen.|Auf dem Parteitag 1980, im Original „The lady’s not for turning“|The lady’s not for turning
+gorbatschow|1|Wer zu spät kommt, den bestraft das Leben.|Ihm 1989 in Ost-Berlin zugeschrieben, so wörtlich sagte er es nicht|Wer zu spät kommt, den bestraft das Leben
+kohl||Entscheidend ist, was hinten rauskommt.|Auf einer Pressekonferenz, 1984|Entscheidend ist, was hinten rauskommt
+beckenbauer||Geht’s raus und spielt’s Fußball.|Als Teamchef vor dem WM-Finale 1990, so wird erzählt|Geht’s raus und spielt’s Fußball
+jobs||Bleibt hungrig, bleibt verrückt.|Rede vor Studierenden in Stanford, 2005, im Original „Stay hungry, stay foolish“|Stay hungry, stay foolish
+obama|1|Yes, we can!|Sein Motto im Wahlkampf 2008|Yes we can Obama
+merkel|1|Wir schaffen das.|Über die Aufnahme von Geflüchteten, 2015|Wir schaffen das
+merkel|1|Das Internet ist für uns alle Neuland.|Beim Besuch von Barack Obama in Berlin, 2013|Das Internet ist für uns alle Neuland
+malala||Ein Kind, ein Lehrer, ein Buch und ein Stift können die Welt verändern.|Vor den Vereinten Nationen, 2013|Malala ein Buch ein Stift Welt verändern
+greta|1|Wie könnt ihr es wagen!|Vor den Vereinten Nationen, 2019|How dare you Thunberg
+selenskyj||Ich brauche Munition, keine Mitfahrgelegenheit.|Zum Angebot, ihn 2022 aus Kiew zu bringen, laut einem US-Beamten|Munition keine Mitfahrgelegenheit
