@@ -442,7 +442,7 @@ function fix() {
   L.live = false; if (off) L.pins.push({ y, text: `Du: ${YEAR(y)}`, col: ok ? G.c.mute : heat(Math.min(.55, warmth(y, p.y))), ink: ok ? G.c.bg : '#1c1204' }); L.pins.unshift({ y: p.y, text: YEAR(p.y), col: ok ? G.c.ok : G.c.sun, ink: ok ? G.c.bg : '#2b2000', main: 1 }); L.go(p.y, 1000);
   run.hit = ok && !off; finish(ok, off ? `Du lagst ${jahre(off)} daneben` : 'Volltreffer, genau das richtige Jahr');
 }
-$('fix').onclick = fix; for (const b of document.querySelectorAll('#dialer [data-n]')) { let t = 0; const go = () => L.step(+b.dataset.n), stop = () => { clearTimeout(t); clearInterval(t); t = 0; }; b.onclick = e => { if (e.detail === 0) go(); };
+$('dialer').addEventListener('pointerdown', () => L.halt()); $('fix').onclick = fix; for (const b of document.querySelectorAll('#dialer [data-n]')) { let t = 0; const go = () => L.step(+b.dataset.n), stop = () => { clearTimeout(t); clearInterval(t); t = 0; }; b.onclick = e => { if (e.detail === 0) go(); };
   b.onpointerdown = () => { go(); stop(); t = setTimeout(() => { t = setInterval(go, 90); }, 400); }; b.onpointerup = b.onpointerleave = b.onpointercancel = stop; }
 
 // Tippen: Personen, Herrscher, Geheime Person

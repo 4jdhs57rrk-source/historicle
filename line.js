@@ -16,11 +16,14 @@ class Line {
   go(y, ms = 900) { const b = Line.pos(y); this.v = 0; if (this.calm || !ms) { this.fly = null; this.x = b; this.tell(); return this.ask(); } this.fly = { a: this.x, b, ms }; this.ask(); }
   step(n) { let y = this.val + n; if (this.val < 0 !== y < 0 && y >= 0 && n > 0) y++; if (y === 0) y = n > 0 ? 1 : -1; this.go(Math.max(-3000, Math.min(2026, y)), 0); }
   tell() { const y = this.val; if (y !== this.last) { this.last = y; this.cv.setAttribute('aria-valuetext', YEAR(y)); this.cv.setAttribute('aria-valuenow', y); this.onYear?.(y); } }
-  ask() { this.raf ||= requestAnimationFrame(t => { this.raf = 0; const dt = Math.min(40, t - (this.lt || t)); this.lt = t;
+  ask() { this.raf ||= requestAnimationFrame(t => { this.raf = 0; const dt = Math.max(0, Math.min(40, t - (this.lt || t))); this.lt = t;
     if (this.fly) { const f = this.fly; f.t0 ??= t; const u = Math.min(1, (t - f.t0) / f.ms), e = u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; this.x = f.a + (f.b - f.a) * e; if (u >= 1) this.fly = null; this.ask(); this.tell(); }
-    else if (this.v && !this.down) { this.shift(this.v * dt); this.v *= Math.exp(-dt / 320); if (Math.abs(this.v) < .02) this.v = 0; this.ask(); }
+    else if (this.v && !this.down) { // Schwung: rollt lange aus und rastet auf einem ganzen Jahr ein
+      this.shift(this.v * dt); const n = Math.abs(this.v) * Math.exp(-dt / 700) - .0005 * dt; this.v = n > .02 ? Math.sign(this.v) * n : 0; if (this.v) this.ask(); else this.snap(); }
     this.draw(); }); }
-  shift(d) { const x = Math.max(0, Math.min(Line.pos(2026), this.x + d)); if (x === this.x) this.v = 0; this.x = x; this.tell(); }
+  snap() { const b = Line.pos(this.val); if (Math.abs(b - this.x) > .3) { this.fly = { a: this.x, b, ms: 180 }; this.ask(); } }
+  halt() { if (this.v) { this.v = 0; this.snap(); } }
+  shift(d) { const x = Math.max(0, Math.min(Line.pos(2026), this.x + d)); if (d && x === this.x) this.v = 0; this.x = x; this.tell(); }
   draw() {
     if (!this.w) return; const { cx: c, w, h } = this, C = this.pal(), m = w / 2, at = y => m + Line.pos(y) - this.x, base = h - 34, f = (s, b = 800) => { c.font = `${b} ${s}px Nunito, system-ui, sans-serif`; };
     c.clearRect(0, 0, w, h); c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -38,10 +41,15 @@ class Line {
     if (this.live) { c.strokeStyle = C.ink; c.lineWidth = 4; c.beginPath(); c.moveTo(m, base + 2); c.lineTo(m, base - 48); c.stroke(); c.beginPath(); c.arc(m, base - 50, 8, 0, 7); c.fillStyle = C.sun; c.fill(); c.lineWidth = 3; c.stroke(); }
   }
   bind() {
-    const cv = this.cv; let id = null, a = 0, t = 0, v = 0;
-    cv.addEventListener('pointerdown', e => { if (id !== null) return; id = e.pointerId; cv.setPointerCapture(id); this.down = true; this.fly = null; this.v = 0; a = e.clientX; t = e.timeStamp; v = 0; });
-    cv.addEventListener('pointermove', e => { if (e.pointerId !== id) return; const d = a - e.clientX, dt = Math.max(1, e.timeStamp - t); v = v * .5 + d / dt * .5; a = e.clientX; t = e.timeStamp; this.shift(d); this.ask(); });
-    const up = e => { if (e.pointerId !== id) return; id = null; this.down = false; this.v = !this.calm && e.timeStamp - t < 60 ? v : 0; this.lt = performance.now(); this.ask(); };
+    const cv = this.cv; let id = null, a = 0, t0 = 0, was = 0, track = [];
+    cv.addEventListener('pointerdown', e => { if (id !== null) return; id = e.pointerId; cv.setPointerCapture(id); this.down = true; this.fly = null; was = this.v || 0; this.v = 0; a = e.clientX; t0 = e.timeStamp; track = [[t0, a]]; });
+    cv.addEventListener('pointermove', e => { if (e.pointerId !== id) return; const d = a - e.clientX; a = e.clientX; track.push([e.timeStamp, a]); while (track.length > 2 && e.timeStamp - track[0][0] > 110) track.shift(); this.shift(d); this.ask(); });
+    const up = e => {
+      if (e.pointerId !== id) return; id = null; this.down = false; this.lt = performance.now();
+      // Tempo über die letzten Augenblicke messen: ein kurzes Zögern beim Loslassen bremst nicht aus
+      const [p, q] = [track[0], track.at(-1)], dt = q[0] - p[0]; let v = e.type === 'pointerup' && dt > 0 && e.timeStamp - q[0] < 120 ? (p[1] - q[1]) / Math.max(16, dt) : 0;
+      if (Math.abs(v) < .12) v = 0; else { v *= 1 + Math.min(1.5, Math.abs(v) * .5); if (was * v > 0 && e.timeStamp - t0 < 350) v += was * .8; } // kräftig oder mehrmals schubsen rollt weiter
+      this.v = Math.max(-9, Math.min(9, v)); if (this.v) this.ask(); else this.snap(); };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('wheel', e => { if (e.ctrlKey) return; e.preventDefault(); this.fly = null; this.shift((Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * .6); this.ask(); }, { passive: false });
     cv.addEventListener('keydown', e => { const n = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10 }[e.key]; if (n && this.live) { e.preventDefault(); this.step(n); } });
