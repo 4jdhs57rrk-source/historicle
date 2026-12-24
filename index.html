@@ -19,10 +19,10 @@
 </head>
 <body>
 <main id="home" class="screen">
-  <header><h1 aria-label="Historicle"></h1><button id="coins" class="purse"><i class="coin"></i><b></b></button><button id="cup" class="round" aria-label="Album"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.600-5-2-9-2v14c4 0 7 .4 9 2 2-1.600 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/></svg></button><button id="info" class="round" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M3 7h9M20 7h1M3 17h1M12 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
+  <header><h1 aria-label="Historicle"></h1><button id="coins" class="purse"><i class="coin"></i><b></b></button><button id="friends" class="round" aria-label="Freunde und Battles"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.800"/><path d="M2 20c.5-4 3.200-6 7-6s6.500 2 7 6M16 4.600a3.700 3.700 0 0 1 0 6.800M18.500 14.600c2.200.8 3.300 2.600 3.500 5.400"/></svg><i hidden></i></button><button id="info" class="round" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M3 7h9M20 7h1M3 17h1M12 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
   <div class="stage" id="homeStage"></div>
   <div id="panel">
-    <button id="today" hidden></button>
+    <div id="day"><button id="today" hidden></button><button id="cup" class="round" aria-label="Album"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.600-5-2-9-2v14c4 0 7 .4 9 2 2-1.600 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/></svg></button></div>
     <div id="regions" role="group" aria-label="Epoche"></div>
     <div id="modes" role="group" aria-label="Spielart"></div>
   </div>
@@ -33,6 +33,7 @@
     <button id="quit" class="round" aria-label="Runde beenden"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <div id="bar"><i></i></div><div id="num"></div><div id="purse" class="purse"><i class="coin"></i><b></b></div>
   </div>
+  <div id="vs" hidden><b id="vsMe">Du</b><span id="vsA">0</span><i>:</i><span id="vsB">0</span><b id="vsFoe"></b></div>
   <div id="ask"><p id="askSmall"></p><h2 id="askBig"></h2></div>
   <div id="pic"></div>
   <div id="tips"></div>
@@ -68,6 +69,21 @@
   <div class="seg" id="atabs" role="group" aria-label="Kategorie"></div>
   <div id="cards" class="roll"></div>
 </main>
+<main id="pals" class="screen" hidden>
+  <header><button id="palBack" class="round" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h2>Freunde</h2><span id="net"></span></header>
+  <div id="palBody">
+    <div id="palWeb" class="box" hidden><b>Freunde und Battles gibt es in der Web-App</b><p>Hier in Claude darf Historicle keine Verbindung zu anderen Handys aufbauen. Dein Spielstand ist dort ein eigener.</p><a class="big" href="https://4jdhs57rrk-source.github.io/historicle/" target="_blank" rel="noopener">Web-App öffnen</a></div>
+    <form id="palNew" class="box" autocomplete="off" hidden><b>Wie heißt du?</b><p>Deine Freunde sehen deinen Namen, wie viel du in jeder Kategorie kannst, deine Battles und ob du gerade online bist.</p><input id="palName" type="text" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Dein Name" aria-label="Dein Name"><button class="big">Code holen</button></form>
+    <div id="palAsks"></div>
+    <div id="palRank" hidden><div id="tiles" role="group" aria-label="Kategorie"></div><ol id="table"></ol></div>
+    <div id="palAdd" hidden>
+      <div class="box"><p>Dein Freundescode</p><strong id="myCode"></strong><button class="plain" id="shareCode">Code verschicken</button></div>
+      <form id="addForm" class="box" autocomplete="off"><p>Freund hinzufügen</p><input id="addCode" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="0000" aria-label="Code von einem Freund"><button class="big">Hinzufügen</button></form>
+    </div>
+    <p id="palMsg" role="status"></p>
+    <div id="palMe" class="two" hidden><button class="plain" id="rename">Name ändern</button><button class="plain" id="quitPals">Abmelden</button></div>
+  </div>
+</main>
 <div id="sheet" hidden>
   <div id="shade"></div>
   <section role="dialog" aria-modal="true" aria-labelledby="shTitle">
@@ -80,22 +96,35 @@
       <div class="seg" id="lens" role="group" aria-label="Anzahl Fragen"></div>
       <button class="big" id="start">Los geht’s</button>
     </div>
+    <div id="duel">
+      <div class="seg" id="dRule" role="group" aria-label="Regel"></div>
+      <div class="seg" id="dMode" role="group" aria-label="Spielart"></div>
+      <div class="seg" id="dDiff" role="group" aria-label="Schwierigkeit"></div>
+      <p id="dDesc"></p>
+      <button class="big" id="dGo">Herausfordern</button>
+      <button class="link" id="dDrop"></button>
+    </div>
     <div id="facts" hidden><div id="infoPic"></div><p id="infoText"></p><button class="plain" id="infoClose">Schließen</button></div>
     <div id="cal" hidden><div id="calList" class="roll"></div><button class="plain" id="calClose">Schließen</button></div>
     <div id="cred" hidden><div id="credList" class="roll"></div><button class="plain" id="credClose">Schließen</button></div>
     <div id="about">
-      <div><b>Aussehen</b><div class="seg" id="theme" role="group" aria-label="Aussehen"></div></div>
-      <div><b>Töne</b><div class="seg" id="sound" role="group" aria-label="Töne"></div></div>
-      <div><b>Spielstand</b><p id="saveText"></p><div class="two"><button class="plain" id="backup">Sichern</button><button class="plain" id="restore">Laden</button></div><input id="file" type="file" hidden></div>
-      <p id="install"><b>Als App nutzen</b>Auf dem iPhone in Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Auf Android im Browser-Menü „App installieren“ wählen.</p>
-      <p><b>Coins</b>Je schwerer die Frage, desto mehr Coins: 1 bis 5 pro richtiger Antwort. Extra gibt es für Runden ohne Fehler, das Tagesrätsel und fällige Wiederholungen. Mit Tipp, nach mehreren Versuchen oder bei Fragen von heute gibt es weniger. Tippe im Menü auf deine Coins, um den Shop zu öffnen.</p>
-      <p><b>Jahreszahlen</b>Sehr alte Daten sind in der Forschung oft nur ungefähr bekannt. Sie stehen hier mit „um“ davor.</p>
-      <p><b>Quellen</b>Daten abgeglichen mit der deutschen Wikipedia, Bilder aus Wikimedia Commons. Schrift: Nunito.</p>
-      <button class="plain" id="credOpen">Bildnachweise</button>
-      <button class="plain" id="close">Schließen</button>
+      <div class="roll" id="aboutRoll">
+        <div class="opt"><b>Aussehen</b><div class="seg" id="theme" role="group" aria-label="Aussehen"></div></div>
+        <div class="opt"><b>Töne</b><div class="seg" id="sound" role="group" aria-label="Töne"></div></div>
+        <div class="opt"><b>Spielstand</b><p id="saveText"></p><div class="two"><button class="plain" id="backup">Sichern</button><button class="plain" id="restore">Laden</button></div><input id="file" type="file" hidden></div>
+        <div class="fold">
+          <details id="install"><summary>Auf den Home-Bildschirm</summary><p>Auf dem iPhone in Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Auf Android im Browser-Menü „App installieren“ wählen.</p></details>
+          <details><summary>So bekommst du Coins</summary><p>Je schwerer die Frage, desto mehr: 1 bis 5 Coins pro richtiger Antwort. Extra gibt es für Runden ohne Fehler, das Tagesrätsel, fällige Wiederholungen, volle Album-Sets und gewonnene Battles. Mit Tipp, nach mehreren Versuchen oder bei Fragen von heute gibt es weniger.</p></details>
+          <details><summary>Wie genau sind die Jahre?</summary><p>Sehr alte Daten kennt die Forschung oft nur ungefähr. Sie stehen hier mit „um“ davor.</p></details>
+          <button id="credOpen">Quellen und Bildnachweise</button>
+        </div>
+      </div>
+      <button class="big" id="close">Fertig</button>
     </div>
   </section>
 </div>
+<div id="call" role="alertdialog" aria-labelledby="callText" hidden><div><b id="callText"></b><small id="callSub"></small></div><button class="round" id="callNo" aria-label="Ablehnen"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button class="big" id="callYes"></button></div>
+<div id="count" hidden><p></p><h2></h2><b></b></div>
 <div id="load"><canvas id="rewind"></canvas><strong id="then"></strong><p id="loadText" role="status"></p></div>
 <script src="spiral.js"></script>
 <script src="line.js"></script>

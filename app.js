@@ -23,14 +23,14 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const KEY = 'historicle1';
 // box = Lernstufe je Frage, coins: e verdient / s ausgegeben, day = Tagesrätsel und Serie
 // shop = Gekauftes (own), Ausgewähltes (use) und Serien-Schutz (b gekauft / u verbraucht)
-let save = { cfg: { r: 'w', m: 'p', d: 0, n: 10, k: 'a', th: 'auto', snd: 1, tab: 's', al: 's' }, know: {}, box: {}, coins: { e: 0, s: 0 }, day: { id: 0, res: [], last: 0, streak: 0 }, shop: { own: [], use: { s: 'klassisch', g: 'klassisch', k: 'punkte', t: 0 }, b: 0, u: 0 } };
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.know) save = { cfg: { ...save.cfg, ...s.cfg }, know: s.know, box: s.box || {}, coins: { ...save.coins, ...s.coins }, day: { ...save.day, ...s.day }, shop: { ...save.shop, ...s.shop } }; } catch {}
+let save = { cfg: { r: 'w', m: 'p', d: 0, n: 10, k: 'a', th: 'auto', snd: 1, tab: 's', al: 's', vr: 't', vm: 'x', vd: 0 }, know: {}, box: {}, coins: { e: 0, s: 0 }, day: { id: 0, res: [], last: 0, streak: 0 }, shop: { own: [], use: { s: 'klassisch', g: 'klassisch', k: 'punkte', t: 0 }, b: 0, u: 0 }, pal: null };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.know) save = { cfg: { ...save.cfg, ...s.cfg }, know: s.know, box: s.box || {}, coins: { ...save.coins, ...s.coins }, day: { ...save.day, ...s.day }, shop: { ...save.shop, ...s.shop }, pal: s.pal?.token ? { got: [], ...s.pal } : null }; } catch {}
 let fresh = true; try { fresh = !localStorage.getItem(KEY); } catch {}
 let cloud = null, timer = 0, busy = false, dirty = false, where = 'local', stale = false; // where: local, wait, cloud, fail
-const pack = () => JSON.parse(JSON.stringify({ know: save.know, box: save.box, coins: save.coins, day: save.day, shop: save.shop, cfg: save.cfg }));
+const pack = () => JSON.parse(JSON.stringify({ know: save.know, box: save.box, coins: save.coins, day: save.day, shop: save.shop, cfg: save.cfg, ...(save.pal ? { pal: save.pal } : {}) }));
 function store() {
   try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {}
-  dirty = true; if (cloud && !timer) timer = setTimeout(push, 500);
+  share(); dirty = true; if (cloud && !timer) timer = setTimeout(push, 500);
 }
 // Immer nur ein Schreibvorgang; schlägt er fehl, wird er wiederholt
 async function push() {
@@ -56,6 +56,7 @@ function merge(o) {
   if (fresh && o.cfg) { const c = o.cfg; if (/^(auto|light|dark)$/.test(c.th)) save.cfg.th = c.th; if (c.snd === 0) save.cfg.snd = 0; fresh = false; }
   if (shown !== 'shop') dress();
   if (shown === 'home' && G) { if ($('load').hidden) home(); else stale = true; } // während der Startanimation erst danach auffrischen
+  const f = o.pal; if (!save.pal && f && /^[a-z0-9]{32,64}$/.test(f.token) && typeof f.name === 'string') { save.pal = { token: f.token, name: f.name.slice(0, 16), got: Array.isArray(f.got) ? f.got.filter(x => typeof x === 'string').slice(-30) : [], on: 1 }; setTimeout(connect); }
   return true;
 }
 async function link(tries = 0) {
@@ -75,7 +76,7 @@ async function link(tries = 0) {
   } catch { again(); }
 }
 function status() {
-  const text = { local: 'Dein Spielstand wird automatisch auf diesem Gerät gespeichert. Löschst du die App oder die Browserdaten, ist er weg. Sichere ihn deshalb ab und zu als Datei.', wait: 'Verbindung zu deinem Claude-Konto wird aufgebaut …', cloud: 'Dein Spielstand wird automatisch in deinem Claude-Konto gespeichert.', fail: 'Das Speichern im Claude-Konto klappt gerade nicht. Es wird weiter versucht.' }[where];
+  const text = { local: 'Wird automatisch auf diesem Gerät gespeichert. Sichere ihn ab und zu als Datei, falls du die App löschst.', wait: 'Verbindung zu deinem Claude-Konto wird aufgebaut …', cloud: 'Dein Spielstand wird automatisch in deinem Claude-Konto gespeichert.', fail: 'Das Speichern im Claude-Konto klappt gerade nicht. Es wird weiter versucht.' }[where];
   $('saveText').textContent = text; $('backup').hidden = top !== self;
 }
 $('backup').onclick = async () => {
@@ -227,7 +228,7 @@ let shown = 'home';
 async function screen(id, fill) {
   const old = $(shown);
   if (shown !== id) await move(old, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], 170, { easing: 'ease-in', fill: 'both' }).done;
-  for (const s of ['home', 'play', 'end', 'shop', 'album']) $(s).hidden = s !== id;
+  for (const s of ['home', 'play', 'end', 'shop', 'album', 'pals']) $(s).hidden = s !== id;
   old.getAnimations().forEach(a => a.cancel()); shown = id; fill();
 }
 
@@ -257,7 +258,7 @@ function home() {
   heute(); $('cup').classList.toggle('dot', SETS.some(ready)); $('cup').setAttribute('aria-label', SETS.some(ready) ? 'Album, Belohnung wartet' : 'Album');
   G.show(crowd(c.r)); G.spin = true; G.ask();
 }
-function goHome() { screen('home', () => { home(); look(); pop($('homeStage'), { easing: GLIDE }); rise([$('home').querySelector('header'), $('today'), $('regions'), ...$('modes').children]); }); }
+function goHome() { screen('home', () => { home(); look(); pop($('homeStage'), { easing: GLIDE }); rise([$('home').querySelector('header'), $('day'), $('regions'), ...$('modes').children]); }); }
 function look() { G.go(4); }
 
 // ---- Heute vor … Jahren ----
@@ -286,7 +287,7 @@ function setup(open = true) {
   const text = `${m[2][c.d]}, ${n} insgesamt`, len = Math.min(c.n || 999, n), pay = `${word(WORTH[c.m][c.d])} pro Antwort${clean(len) ? `, ${clean(len)} extra ohne Fehler` : ''}`;
   if ($('desc').textContent !== text + pay) { $('desc').innerHTML = `${text}<span><i class="coin"></i>${pay}</span>`; if (!open) move($('desc'), [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 320); }
 }
-const part = id => { for (const x of ['setup', 'about', 'facts', 'cred', 'cal']) $(x).hidden = x !== id; };
+const part = id => { for (const x of ['setup', 'duel', 'about', 'facts', 'cred', 'cal']) $(x).hidden = x !== id; };
 function sheet() { $('sheet').hidden = false; move($('shade'), [{ opacity: 0 }, { opacity: 1 }], 280); move(card, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 520); }
 async function shut() { if ($('sheet').hidden) return; const y = card.style.transform || 'none'; move($('shade'), [{ opacity: 1 }, { opacity: 0 }], 230, { fill: 'both' }); await move(card, [{ transform: y }, { transform: 'translateY(105%)' }], 230, { easing: 'ease-in', fill: 'both' }).done; $('sheet').hidden = true; card.style.transform = ''; for (const e of [card, $('shade')]) e.getAnimations().forEach(a => a.cancel()); }
 $('shade').onclick = $('close').onclick = () => shut();
@@ -302,7 +303,7 @@ function prefs() {
   const up = () => { if (y0 === null) return; y0 = null; if (d > 90) shut(); else { const f = card.style.transform; card.style.transform = ''; if (f) move(card, [{ transform: f }, { transform: 'none' }], 380); } };
   card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
 }
-addEventListener('resize', () => ['regions', 'diffs', 'lens', 'kinds', 'theme', 'sound', 'tabs', 'atabs'].forEach(i => pill($(i))));
+addEventListener('resize', () => ['regions', 'diffs', 'lens', 'kinds', 'theme', 'sound', 'tabs', 'atabs', 'dRule', 'dMode', 'dDiff'].forEach(i => pill($(i))));
 
 // ---- Runde ----
 // ---- Tagesrätsel: für alle am selben Tag gleich, fünf gemischte Fragen ----
@@ -323,13 +324,14 @@ let auto = 0;
 const yearNow = y => { $('year').textContent = YEAR(y); };
 function question() {
   clearTimeout(auto); if (run.ms) { run.c.m = run.ms[run.i]; run.c.d = 0; }
-  const { c, q, i } = run, m = c.m, p = run.p = q[i], typed = m === 'g' || c.d === 2 && (m === 'p' || m === 'h' || m === 'q'), line = m === 'w', duo = m === 'z' && c.d === 0, img = p.i !== undefined && (m === 'z' || m === 'p' || m === 'g' || m === 'w' || m === 'e' && c.d < 2);
-  run.done = false; run.tips = 0; run.tries = []; run.typed = typed; run.sol = m === 'q' ? BY.get(p.by) : p; run.opts = null; if (m === 'z') pair(p, c); if (m === 'r') deal(p, c); $('tips').innerHTML = ''; purse();
+  const { c, q, i } = run, m = c.m, p = run.p = q[i], vs = run.vs, typed = !vs && ( m === 'g' || c.d === 2 && (m === 'p' || m === 'h' || m === 'q')), line = m === 'w' && !vs, duo = m === 'z' && c.d === 0, img = p.i !== undefined && (m === 'z' || m === 'p' || m === 'g' || m === 'w' || m === 'e' && c.d < 2);
+  run.done = false; run.tips = 0; run.tries = []; run.typed = typed; $('purse').hidden = !!vs; $('vs').hidden = !vs; if (!vs) { run.sol = m === 'q' ? BY.get(p.by) : p; run.opts = null; } else run.mate = run.sol; if (m === 'z' && !vs) pair(p, c); if (m === 'r') deal(p, c); $('tips').innerHTML = ''; purse();
   $('bar').firstElementChild.style.width = i / q.length * 100 + '%'; $('num').textContent = `${i + 1}/${q.length}`;
-  if (m === 'h') { const l = years(p, c.r); run.year = l[dice(run.seed + i * 7919)() * l.length | 0]; }
+  if (m === 'h' && !vs) { const l = years(p, c.r); run.year = l[dice(run.seed + i * 7919)() * l.length | 0]; }
   $('order').hidden = m !== 'r'; if (m === 'q') load(place(run.sol).src);
   const Y = run.year, ask = { p: ['Wer ist das?', ''], g: ['Welche Person versteckt sich hier?', ''], w: ['', p.n], h: m === 'h' ? [`${O[p.o].v} ${about(Y)}${YEAR(Y)}`, `${O[p.o].q}?`] : [], e: img && c.d ? ['Welches Ereignis ist hier zu sehen?', ''] : [img ? 'Was ist hier zu sehen?' : 'Was geschah in diesem Jahr?', about(p.y) + YEAR(p.y)],
     r: [`Ordne von früh nach spät, ${c.d < 2 ? 'zwei Versuche' : 'ein Versuch'}`, ''], z: duo ? ['Lebten beide zur selben Zeit?', ''] : ['Wer lebte zur selben Zeit wie', `${p.n}?`], q: ['Wer hat das gesagt?', p.n] }[m];
+  if (vs && m === 'w') ask[0] = 'Wann war das?';
   if (line) { run.left = [3, 2, 1][c.d]; ask[0] = `${run.left === 1 ? 'Ein Versuch' : run.left === 2 ? 'Zwei Versuche' : 'Drei Versuche'}, ${jahre(slack(p, c.d))} daneben ${slack(p, c.d) === 1 ? 'gilt' : 'gelten'} noch`; }
   $('askSmall').textContent = ask[0]; $('askBig').textContent = ask[1]; $('askBig').hidden = !ask[1];
   const pic = $('pic'); pic.hidden = !img; pic.innerHTML = ''; pic.className = m + (duo ? ' duo' : '');
@@ -361,7 +363,7 @@ function others(p, c) {
 }
 function options(p) {
   const { c } = run; $('opts').innerHTML = '';
-  const sol = run.sol; for (const x of run.opts || shuffle([sol, ...others(p, c)])) { const b = document.createElement('button'); b.textContent = x.n; b.dataset.id = x.id; b.lang = 'de'; b.onclick = () => { if (run.done) return; if (x !== sol) b.className = 'no'; finish(x === sol, c.m === 'q' && x !== sol ? `Deine Antwort: ${x.n}` : ''); }; $('opts').append(b); }
+  const sol = run.sol; for (const x of run.opts || shuffle([sol, ...others(p, c)])) { const b = document.createElement('button'); b.textContent = run.vs && c.m === 'w' ? about(x.y) + YEAR(x.y) : x.n; b.dataset.id = x.id; b.lang = 'de'; b.onclick = () => { if (run.done) return; if (run.vs) return lock(x.id); if (x !== sol) b.className = 'no'; finish(x === sol, c.m === 'q' && x !== sol ? `Deine Antwort: ${x.n}` : ''); }; $('opts').append(b); }
 }
 
 // Zeitgenossen: Partner und falsche Antworten, mit genug Abstand, damit ungefähre Lebensdaten nichts verfälschen
@@ -425,7 +427,7 @@ function finish(ok, extra) {
 }
 // Was geschah ungefähr zur selben Zeit?
 const near = (y, n) => E.filter(x => Math.abs(Line.pos(x.y) - Line.pos(y)) < 190 && x.y !== y).sort((a, b) => Math.abs(a.y - y) - Math.abs(b.y - y)).slice(0, n);
-function next() { clearTimeout(auto); if (!run?.done || run.done === 'gone') return; run.done = 'gone';
+function next() { clearTimeout(auto); if (!run?.done || run.vs || run.done === 'gone') return; run.done = 'gone';
   if (++run.i >= run.q.length) return end(); const r = run;
   const out = [$('ask'), $('pic'), $('order'), $('opts'), $('foot')].filter(e => !e.hidden).map(e => move(e, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${e.id === 'pic' ? -70 : 0}px)` }], 160, { easing: 'ease-in', fill: 'both' }));
   Promise.all(out.map(a => a.done)).then(() => { out.forEach(a => a.cancel()); if (run === r) question(); });
@@ -589,12 +591,182 @@ function row(s) {
 $('cup').onclick = () => screen('album', () => { set = null; if (SETS.some(ready)) cfg().al = 's'; album(true); rise([$('album').querySelector('header'), $('atabs'), $('cards')], 50); }); $('albumBack').onclick = () => { if (set) { set = null; album(); } else goHome(); };
 function info(p) { part('facts'); $('shTitle').textContent = p.n; $('shSub').textContent = when(p); $('infoPic').innerHTML = ''; $('infoPic').hidden = p.i === undefined; if (p.i !== undefined) $('infoPic').append(shot(p, p.n)); $('infoText').textContent = p.x || ''; $('infoText').hidden = !p.x; sheet(); }
 $('infoClose').onclick = $('credClose').onclick = $('calClose').onclick = () => shut();
-$('credOpen').onclick = async () => { part('cred'); $('shTitle').textContent = 'Bildnachweise'; $('shSub').textContent = 'Bilder aus Wikimedia Commons, zugeschnitten und verkleinert'; const box = $('credList'); if (box.children.length) return;
+$('credOpen').onclick = async () => { part('cred'); $('shTitle').textContent = 'Bildnachweise'; $('shSub').textContent = 'Daten abgeglichen mit der deutschen Wikipedia. Bilder aus Wikimedia Commons, zugeschnitten und verkleinert'; const box = $('credList'); if (box.children.length) return;
   try { const l = await (await fetch('cred.json' + VER)).json(); for (const [n, a, li, u] of l) { const d = document.createElement('p'), k = document.createElement('a'); k.href = u; k.target = '_blank'; k.rel = 'noopener'; k.textContent = n; d.append(k, ` ${a ? a + ', ' : ''}${li}`); box.append(d); } } catch { box.textContent = 'Die Liste konnte nicht geladen werden.'; } };
 
-$('start').onclick = () => start(); $('again').onclick = () => start(); $('next').onclick = next; $('back').onclick = goHome;
-$('quit').onclick = () => { clearTimeout(auto); if (run.res.length && !run.day) end(); else goHome(); };
+$('start').onclick = () => start(); $('again').onclick = () => start(); $('next').onclick = next; $('back').onclick = () => run?.vs ? palScreen() : goHome();
+$('quit').onclick = () => { if (run.vs) return give(); clearTimeout(auto); if (run.res.length && !run.day) end(); else goHome(); };
 addEventListener('keydown', e => { if (!run || $('play').hidden || !$('sheet').hidden) return; if (e.key === 'Enter' && run.done && e.target.id !== 'next') { e.preventDefault(); next(); } else if (e.key === 'Enter' && !run.done && run.c.m === 'w' && e.target.tagName !== 'BUTTON') { e.preventDefault(); fix(); } else if (/^[1-4]$/.test(e.key) && !run.typed) $('opts').children[e.key - 1]?.click(); });
+
+// ---- Freunde und Battles: laufen über einen kleinen Server (server/worker.js) ----
+const API = /^localhost$/.test(location.hostname) ? 'ws://localhost:8787/api' : 'wss://historicle.4jdhs57rrk.workers.dev/api';
+const DUEL = [...'pwhezq']; // diese Spielarten gibt es im Battle
+const WEB = top === self, catName = m => m === 'x' ? 'Gemischt' : m === 'v' ? 'Battles' : m === 'a' ? 'Gesamt' : MODE.find(x => x[0] === m)[1];
+ICON.v = '<path d="M13 2L5 13.500h6L10 22l8.500-12h-6z"/>'; ICON.x = '<path d="M3 7h4l9 10h5M3 17h4l3-3.300M13 10.300L16 7h5M18.500 4.500L21 7l-2.500 2.500M18.500 14.500L21 17l-2.500 2.500"/>'; ICON.a = '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H3.800C3.800 9 5 11 7.500 11.200M17 5.500h3.200C20.200 9 19 11 16.500 11.200M12 14v5M8 20h8"/>';
+const svg = m => `<svg class="ico" viewBox="0 0 24 24">${ICON[m]}</svg>`;
+let sock = null, online = false, club = null, joining = '', sentData = '', beat = 0, lastPong = 0, redo = 0, tries = 0, shareT = 0, board = 'a', foe = null, call = null;
+const mine = () => { const d = Object.fromEntries(MODE.map(m => [m[0], 0])); for (const k in save.know) if (save.know[k] > 0 && k[0] in d) d[k[0]]++; return d; };
+const send = m => { if (sock?.readyState === 1 && online) { sock.send(JSON.stringify(m)); return true; } return false; };
+function connect() {
+  clearTimeout(redo); if (!WEB || !save.pal && !joining || sock && sock.readyState < 2) return;
+  const w = sock = new WebSocket(API); let opened = false;
+  w.onopen = () => { opened = true; tries = 0; lastPong = Date.now(); sentData = JSON.stringify(mine());
+    if (!save.pal) { save.pal = { token: [...crypto.getRandomValues(new Uint8Array(24))].map(b => b.toString(16).padStart(2, '0')).join(''), name: joining, got: [], on: 0 }; }
+    w.send(JSON.stringify({ op: save.pal.on ? 'hello' : 'join', token: save.pal.token, name: save.pal.name, data: mine() }));
+    clearInterval(beat); beat = setInterval(() => { if (Date.now() - lastPong > 32e3) return w.close(); if (w.readyState === 1) w.send('ping'); }, 12e3); };
+  w.onmessage = e => { if (w !== sock) return; lastPong = Date.now(); if (e.data === 'pong') return; let m; try { m = JSON.parse(e.data); } catch { return; } heard(m); };
+  w.onclose = () => { if (w !== sock) return; sock = null; online = false; clearInterval(beat); if (joining && !opened) { joining = ''; say('Der Server für Freunde ist gerade nicht erreichbar. Versuch es später noch einmal.', true); }
+    net(); if (save.pal && !document.hidden) redo = setTimeout(connect, Math.min(30e3, 1000 * 2 ** tries++)); };
+}
+function hang() { const w = sock; sock = null; online = false; clearInterval(beat); clearTimeout(redo); w?.close(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (sock?.readyState === 1 && Date.now() - lastPong > 20e3) hang(); tries = 0; connect(); });
+addEventListener('online', () => { tries = 0; connect(); });
+function share() { clearTimeout(shareT); shareT = setTimeout(() => { const d = JSON.stringify(mine()); if (d !== sentData && send({ op: 'me', data: JSON.parse(d) })) sentData = d; }, 1500); }
+const say = (t, bad) => { $('palMsg').textContent = t; $('palMsg').className = bad ? 'r' : ''; if (t && shown === 'pals') pop($('palMsg')); };
+const net = () => { $('net').textContent = !WEB || !save.pal || online ? '' : 'Verbinde …'; };
+
+const HEAR = {
+  state(m) { online = true; const asks = club?.asks.length || 0, was = club?.friends.map(f => f.code), add = was && m.friends.find(f => !was.includes(f.code)); club = m; if (add) { if (shown === 'pals') say(`${add.name} ist jetzt dein Freund.`); else toast(`${add.name} ist jetzt dein Freund`); } if (save.pal && (!save.pal.on || save.pal.name !== m.name)) { save.pal.on = 1; save.pal.name = m.name; store(); } joining = ''; if (m.asks.length > asks) SND.tip(); if (shown === 'pals') friends(); badge(); },
+  gone() { if (!save.pal) return; save.pal.on = 0; hang(); connect(); }, // der Server kennt uns nicht mehr: neu anmelden
+  bye() { hang(); save.pal = null; club = null; store(); badge(); if (shown === 'pals') friends(); say('Du bist abgemeldet.'); },
+  asked(m) { $('addCode').value = ''; if (!m.ok) say('Anfrage verschickt.'); SND.ok(); },
+  err(m) { if (m.op === 'join') { joining = ''; if (save.pal && !save.pal.on) save.pal = null; hang(); friends(); }
+    if (m.op === 'invite') { ring(null); toast(m.text); } else { say(m.text, true); if (m.op === 'ask') { shake($('addForm')); SND.near(0); } } },
+  prize(m) { const P = save.pal; if (!P.got.includes(m.id)) { P.got = [...P.got, m.id].slice(-30); save.coins.e += m.n; store(); if (shown === 'home') $('coins').lastElementChild.textContent = coins(); } send({ op: 'got', id: m.id }); },
+  invite(m) { SND.buy(); ring({ id: m.id, kind: 'in', text: `${m.from.name} fordert dich heraus`, sub: rules(m), yes: 'Annehmen' }); },
+  wait(m) { ring({ id: m.id, kind: 'out', text: `Warte auf ${m.foe.name} …`, sub: m.live ? 'Die Einladung ist angekommen' : 'Gerade nicht in Historicle. Die Einladung gilt 5 Minuten', yes: m.live && !m.back ? '' : 'Bescheid sagen' }); },
+  off(m) { if (run?.vs?.id === m.id) { run.vs.over = true; palScreen(); } if (call?.id === m.id) ring(null); const n = m.foe || 'Dein Freund'; if (m.why !== 'self') toast(m.why === 'late' ? 'Die Einladung ist abgelaufen' : m.why === 'busy' ? `${n} spielt gerade` : call?.kind === 'in' ? 'Einladung zurückgezogen' : `${n} kann gerade nicht`); },
+  start(m) { begin(m); }, q(m) { quest(m); }, pick(m) { if (run?.vs?.id === m.id && run.i === m.i) { $('vsFoe').className = 'locked'; pulse($('vsFoe')); if (run.done && !run.vs.shown) $('askSmall').textContent = run.small; } },
+  open(m) { judge(m); }, done(m) { finale(m); } };
+const heard = m => HEAR[m.t]?.(m);
+const rules = m => `${catName(m.m)}, ${m.rule === 't' ? 'wer schneller ist' : 'wer mehr weiß'}`;
+const badge = () => { $('friends').lastElementChild.hidden = !club?.asks.length; };
+
+// Karte oben: Einladung, Warten oder kurzer Hinweis
+let toastT = 0;
+function ring(c) {
+  clearTimeout(toastT); const old = call; call = c; if (!c) { if (!$('call').hidden) move($('call'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-60px)' }], 220, { easing: 'ease-in' }).done.then(() => { if (!call) $('call').hidden = true; }); return; }
+  $('call').hidden = false; $('call').className = c.kind; $('callText').textContent = c.text; $('callSub').textContent = c.sub || ''; $('callSub').hidden = !c.sub; $('callYes').hidden = !c.yes; $('callYes').textContent = c.yes || ''; $('callNo').hidden = c.kind === 'note';
+  $('callNo').setAttribute('aria-label', c.kind === 'in' ? 'Ablehnen' : 'Abbrechen'); if (old?.id !== c.id || !c.id) move($('call'), [{ opacity: 0, transform: 'translateY(-90px) scale(.92)' }, { opacity: 1, transform: 'none' }], 560, { easing: SPRING });
+}
+function toast(text) { const keep = call?.kind === 'in' || call?.kind === 'out'; if (keep) return; ring({ kind: 'note', text }); toastT = setTimeout(() => { if (call?.kind === 'note') ring(null); }, 2800); }
+$('callNo').onclick = () => { if (!call) return; send({ op: 'leave', id: call.id }); ring(null); };
+$('callYes').onclick = () => { if (!call) return; if (call.kind === 'in') { if (!send({ op: 'accept', id: call.id })) toast('Gerade keine Verbindung'); else $('callYes').hidden = true; } else tellFriend('Ich fordere dich in Historicle heraus! Öffne die App, dann geht es los:'); };
+async function tellFriend(text, link = 'https://4jdhs57rrk-source.github.io/historicle/') {
+  if (navigator.share) { try { await navigator.share({ text: `${text} ${link}` }); } catch {} return; }
+  try { await navigator.clipboard.writeText(`${text} ${link}`); say('Nachricht kopiert.'); toast('Nachricht kopiert'); } catch { say(`${text} ${link}`); }
+}
+
+// Freunde-Bildschirm
+function palScreen() { screen('pals', () => { run = null; G.spin = false; say(''); friends(); $('palBody').scrollTop = 0; rise([$('pals').querySelector('header'), ...$('palBody').children], 45); }); connect(); }
+$('friends').onclick = palScreen; $('palBack').onclick = goHome;
+const total = d => MODE.map(m => m[0]).reduce((n, k) => n + (d?.[k] || 0), 0);
+const points = (x, k) => k === 'a' ? total(x.data) : k === 'v' ? x.wins : x.data?.[k] || 0;
+function friends() {
+  const ok = WEB && save.pal?.on && club; $('palWeb').hidden = WEB; $('palNew').hidden = !WEB || !!save.pal?.on; $('palAdd').hidden = $('palMe').hidden = !ok; net();
+  $('palAsks').innerHTML = ''; $('palRank').hidden = !ok || !club.friends.length; if (!ok) return;
+  $('myCode').textContent = club.code;
+  for (const a of club.asks) { const d = document.createElement('div'); d.className = 'row'; d.innerHTML = `<div>${esc(a.name)}<small>möchte dein Freund sein</small></div><button class="round" aria-label="Ablehnen"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button class="big">Annehmen</button>`;
+    const [n, y] = d.querySelectorAll('button'); n.onclick = () => send({ op: 'no', code: a.code }); y.onclick = () => { send({ op: 'yes', code: a.code }); SND.ok(); }; $('palAsks').append(d); }
+  if (!club.friends.length) return;
+  const all = [{ name: 'Du', me: true, data: mine(), wins: club.wins }, ...club.friends], best = k => { const m = Math.max(...all.map(x => points(x, k))); return m ? all.filter(x => points(x, k) === m) : []; };
+  const lead = k => { const b = best(k); return !b.length ? 'noch offen' : b.length > 1 ? 'Gleichstand' : b[0].name; };
+  $('tiles').innerHTML = ['a', 'v', ...MODE.map(m => m[0])].map(k => `<button data-k="${k}" aria-pressed="${k === board}">${svg(k)}<span>${catName(k)}<small>${esc(lead(k))}</small></span></button>`).join('');
+  for (const b of $('tiles').children) b.onclick = () => { if (board === b.dataset.k) return; board = b.dataset.k; friends(); rise($('table').children, 40, 14); };
+  const L = [...all].sort((a, b) => points(b, board) - points(a, board)), max = points(L[0], board) || 1, unit = board === 'v' ? 'gewonnen' : 'gekonnt';
+  $('table').innerHTML = L.map(x => { const n = points(x, board), r = L.findIndex(y => points(y, board) === n) + 1;
+    return `<li class="${x.me === true ? 'me' : ''}"><i class="rk r${n ? r : 0}">${r}</i><div>${esc(x.name)}${x.live ? '<u aria-label="online"></u>' : ''}<small>${n} ${unit}</small><s style="width:${n / max * 100}%"></s></div>${x.me === true ? '' : `<button class="plain" data-c="${x.code}">${svg('v')}Battle</button>`}</li>`; }).join('');
+  for (const b of $('table').querySelectorAll('button')) b.onclick = () => duelSheet(club.friends.find(f => f.code === b.dataset.c));
+}
+$('palNew').onsubmit = e => { e.preventDefault(); const n = $('palName').value.replace(/\s+/g, ' ').trim(); if (!n) return shake($('palName')); $('palName').blur(); say('');
+  if (save.pal?.on) { send({ op: 'me', name: n }); $('palNew').hidden = true; $('palAdd').hidden = $('palMe').hidden = false; return; } joining = n; save.pal = null; hang(); connect(); };
+$('addForm').onsubmit = e => { e.preventDefault(); const c = $('addCode').value.trim(); $('addCode').blur(); if (!/^\d{4}$/.test(c)) { say('Der Code hat vier Ziffern.', true); return shake($('addForm')); } if (!send({ op: 'ask', code: c })) say('Gerade keine Verbindung.', true); };
+$('addCode').oninput = () => { $('addCode').value = $('addCode').value.replace(/\D/g, ''); };
+for (const i of ['palName', 'addCode']) $(i).addEventListener('blur', () => scrollTo(0, 0));
+$('shareCode').onclick = () => tellFriend(`Spiel mit mir Historicle! Mein Freundescode ist ${club.code}.`, `https://4jdhs57rrk-source.github.io/historicle/?code=${club.code}`);
+$('rename').onclick = () => { $('palNew').hidden = false; $('palAdd').hidden = $('palMe').hidden = true; $('palName').value = club.name; $('palNew').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('palName').focus(); };
+// Zweimal tippen statt Nachfrage
+function twice(b, text, f) { const old = b.textContent; if (b.dataset.sure) { delete b.dataset.sure; b.textContent = old; return f(); } b.dataset.sure = 1; b.textContent = text; shake(b); setTimeout(() => { if (b.dataset.sure) { delete b.dataset.sure; b.textContent = old; } }, 3500); }
+$('quitPals').onclick = () => twice($('quitPals'), 'Freunde löschen?', () => { $('quitPals').textContent = 'Abmelden'; send({ op: 'delete' }); });
+
+function duelSheet(f, open = true) {
+  foe = f; const c = cfg(); part('duel'); $('shTitle').textContent = f.name; $('shSub').textContent = f.me || f.foe ? `Battles bisher: du ${f.me}, ${f.name} ${f.foe}` : 'Euer erstes Battle'; if (open) sheet();
+  const again = () => duelSheet(foe, false);
+  choose('dRule', [['t', 'Wer schneller ist'], ['w', 'Wer mehr weiß']], 'vr', again); choose('dDiff', [[0, 'Leicht'], [1, 'Mittel']], 'vd', again);
+  choose('dMode', ['x', ...DUEL].map(m => [m, svg(m).replace('<svg', `<svg role="img" aria-label="${catName(m)}"`)]), 'vm', again);
+  $('dDesc').innerHTML = `<b>${catName(c.vm)}, 10 Fragen</b>${c.vr === 't' ? 'Der Punkt geht an den, der zuerst richtig liegt.' : 'Jede richtige Antwort zählt. Bei Gleichstand gewinnt der Schnellere.'}<span><i class="coin"></i>20 Coins für den Sieg, verlieren kostet nichts</span>`;
+  delete $('dDrop').dataset.sure; $('dDrop').textContent = 'Freund entfernen';
+}
+$('dDrop').onclick = () => twice($('dDrop'), 'Wirklich entfernen?', () => { send({ op: 'drop', code: foe.code }); shut(); });
+$('dGo').onclick = () => { shut(); challenge(foe.code); };
+// Beide bekommen dieselben Fragen mit denselben Antworten: [Spielart, richtige Antwort, vier Antworten, Zusatz]
+// Zusatz: Jahr bei Herrschern, Person bei Zeitgenossen, Zitat bei Zitaten
+function challenge(code) {
+  const { vr, vm, vd } = cfg(), all = shuffle(DUEL), used = new Set(), qs = [], old = run;
+  for (let i = 0; i < 10; i++) {
+    const m = vm === 'x' ? all[i % all.length] : vm, c = { r: 'w', m, d: vd, k: 'a' }, p = shuffle(pool(c)).find(x => !used.has(x.id) && (m !== 'w' && m !== 'z' || x.i !== undefined)); used.add(p.id); let a = p, o, x = null;
+    run = { c, seed: Math.random() * 1e6 | 0, i }; // die Fragenbauer lesen aus der laufenden Runde
+    if (m === 'z') { pair(p, { ...c, d: 1 }); a = run.sol; o = run.opts; x = p.id; }
+    else if (m === 'w') { o = [p]; for (const y of shuffle(E).sort((a, b) => (vd ? 1 : 0) * (Math.abs(Line.pos(a.y) - Line.pos(p.y)) - Math.abs(Line.pos(b.y) - Line.pos(p.y)))).slice(0, vd ? 14 : 200).sort(() => Math.random() - .5)) if (o.length < 4 && o.every(z => Math.abs(z.y - y.y) > (vd ? 2 : 12))) o.push(y); }
+    else { if (m === 'h') { const l = years(p); x = run.year = l[Math.random() * l.length | 0]; } if (m === 'q') { a = BY.get(p.by); x = p.id; } o = [a, ...others(p, c)]; }
+    qs.push([m, a.id, shuffle(o).map(x => x.id), x]);
+  }
+  run = old; cfg().vc = code; if (!send({ op: 'invite', code, rule: vr, m: vm, qs })) toast('Gerade keine Verbindung');
+}
+const asked = (m, p, x) => BY.get(m === 'z' || m === 'q' ? x : p); // worum es in der Frage geht
+
+// Battle
+const secs = m => m.in > 0 ? Math.ceil((m.in - 500) / 1000) : 0;
+let countT = [];
+function begin(m) {
+  ring(null); shut(); clearTimeout(auto);  countT.forEach(clearTimeout); countT = [];
+  const back = run?.vs?.id === m.id && !run.vs.over;
+  run = { c: { r: 'w', d: 1, m: 'p', k: 'a', n: m.n }, vs: { id: m.id, foe: m.foe, rule: m.rule, m: m.m, sc: m.sc }, q: Array(m.n).fill(null), i: 0, res: m.log.map(([k, p, a, b, x]) => ({ p: asked(k, p, x), ok: a, foe: b, t: 0 })), tries: [], done: true };
+  if (back || !m.in) { $('count').hidden = true; score(); return; }
+  const [p, h, b] = $('count').children; p.textContent = rules(m); h.textContent = `Du gegen ${m.foe.name}`; b.textContent = ''; $('count').hidden = false; move($('count'), [{ opacity: 0 }, { opacity: 1 }], 260); rise([p, h], 90, 40);
+  const n = Math.min(3, secs(m)); for (let i = 0; i < n; i++) countT.push(setTimeout(() => { b.textContent = n - i; move(b, [{ opacity: 0, transform: 'scale(2.2)' }, { opacity: 1, transform: 'none' }], 420, { easing: SPRING }); SND.tip(); }, m.in - (n - i) * 1000));
+}
+function score(k) { const V = run.vs; $('vsA').textContent = V.sc[0]; $('vsB').textContent = V.sc[1]; $('vsFoe').textContent = V.foe.name; if (k !== undefined) pop($(k ? 'vsB' : 'vsA')); }
+async function quest(m) {
+  const r = run; if (r?.vs?.id !== m.id || !asked(m.m, m.p, m.x)) return; const t0 = performance.now();
+  r.i = m.i; r.q[m.i] = asked(m.m, m.p, m.x); r.c.m = m.m; r.c.d = 1; r.sol = BY.get(m.p); r.year = m.x; r.opts = m.o.map(i => BY.get(i)).filter(Boolean); r.vs.shown = false;
+  const show = () => { if (run !== r || r.i !== m.i) return; $('vsMe').className = $('vsFoe').className = ''; score(); question(); r.small = $('askSmall').textContent; const left = Math.max(0, m.ms - (performance.now() - t0));
+    r.clock = $('bar').firstElementChild.animate([{ width: m.ms / m.full * 100 + '%' }, { width: 0 }], { duration: left, fill: 'both' }); };
+  if (shown !== 'play') { G.spin = false; await screen('play', () => { L.mount($('playStage')); show(); }); }
+  else { const out = [$('ask'), $('pic'), $('opts'), $('foot')].filter(e => !e.hidden).map(e => move(e, [{ opacity: 1 }, { opacity: 0 }], 130, { easing: 'ease-in', fill: 'both' })); await Promise.all(out.map(a => a.done)); out.forEach(a => a.cancel()); show(); }
+  if (!$('count').hidden) move($('count'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.15)' }], 240).done.then(() => { $('count').hidden = true; });
+}
+function lock(id) { // eigene Antwort abgeben
+  const { vs, i } = run, ok = id === run.sol.id; if (run.done) return; run.done = true; send({ op: 'ans', id: vs.id, i, a: id }); $('vsMe').className = 'locked';
+  for (const b of $('opts').children) if (b.dataset.id === id) { b.className = ok ? 'ok' : 'no'; (ok ? pulse : shake)(b); } $('opts').className = 'done';
+  if (!ok) SND.no(); if ($('vsFoe').className !== 'locked') $('askSmall').textContent = `${ok ? 'Richtig' : 'Leider falsch'}. ${vs.foe.name} überlegt noch …`;
+}
+function judge(m) {
+  const r = run; if (r?.vs?.id !== m.id || r.i !== m.i || !r.p || r.vs.shown || r.p !== r.q[m.i]) { if (r?.vs?.id === m.id) { r.vs.sc = m.sc; r.res[m.i] ??= { p: r.q[m.i], ok: m.me, foe: m.foe, t: 0 }; } return; }
+  const { p, c, vs } = r, name = vs.foe.name; r.done = true; vs.shown = true; r.clock?.pause(); 
+  r.res[m.i] = { p, ok: m.me, foe: m.foe, t: 0 }; const old = vs.sc; vs.sc = m.sc; score(m.sc[0] > old[0] ? 0 : m.sc[1] > old[1] ? 1 : undefined);
+  for (const b of $('opts').children) if (b.dataset.id === r.sol.id) { b.className = 'ok'; pulse(b); } $('opts').className = 'done';
+  if (m.me) SND.ok(); else SND.near(m.foe ? 0 : .3);
+  const t = vs.rule === 't' ? (m.me ? 'Punkt für dich' : m.foe ? `${name} war schneller` : 'Keiner lag richtig') : m.me && m.foe ? 'Beide richtig' : m.me ? 'Nur du lagst richtig' : m.foe ? `Nur ${name} lag richtig` : 'Keiner lag richtig';
+  $('askSmall').textContent = r.small; $('foot').hidden = $('msg').hidden = false; $('next').hidden = $('giveup').hidden = $('tip').hidden = true;
+  $('msg').innerHTML = `<b class="${m.me ? 'g' : m.foe ? 'r' : ''}">${esc(t)}</b><span>${esc(c.m === 'w' ? about(p.y) + YEAR(p.y) : r.sol.n)}</span>${c.m === 'z' ? lives([p, r.sol]) : ''}`; rise([$('msg')], 0, 16);
+}
+function finale(m) {
+  const r = run; if (r?.vs?.id !== m.id || r.vs.over) return; const V = r.vs; V.over = true; V.sc = m.sc; r.clock?.cancel(); countT.forEach(clearTimeout); $('count').hidden = true; clearTimeout(auto); 
+  screen('end', () => {
+    G.mount($('endStage'), true, .84); G.onTap = id => info(BY.get(id)); const n = r.q.length, res = r.res.filter(x => x?.p), q = m.sc[0] / n, arc = $('ring').lastElementChild;
+    $('score').textContent = `${m.sc[0]} : ${m.sc[1]}`; arc.style.opacity = q ? 1 : 0; arc.style.strokeDasharray = `${q * 100} 200`; move(arc, [{ strokeDasharray: '0 200' }, { strokeDasharray: `${q * 100} 200` }], 1200, { delay: 150 });
+    const t = s => s.toLocaleString('de', { minimumFractionDigits: 1 });
+    $('scoreText').textContent = m.left ? (m.win > 0 ? `${V.foe.name} ist weg, du gewinnst` : 'Du warst zu lange weg') : m.win > 0 ? `Du hast gegen ${V.foe.name} gewonnen${m.tie ? `, weil du schneller warst (${t(m.s[0])} statt ${t(m.s[1])} Sekunden)` : ''}` : m.win < 0 ? `${V.foe.name} hat gewonnen${m.tie ? `, war aber nur schneller (${t(m.s[1])} statt ${t(m.s[0])} Sekunden)` : ''}` : 'Unentschieden';
+    $('gain').hidden = !m.n; $('gain').innerHTML = `<i class="coin"></i>+${m.n}`; if (m.n) { pop($('gain'), { delay: 700 }); setTimeout(SND.coin, 750); }
+    $('list').innerHTML = res.map(({ p, ok, foe }) => `<li>${thumb(p)}<div>${esc(p.n)}<small>${esc(when(p))}</small></div><span style="color:var(--${ok ? 'ok' : foe ? 'no' : 'mute'})">${ok && foe ? 'Beide' : ok ? 'Du' : foe ? esc(V.foe.name) : 'Keiner'}</span></li>`).join(''); $('list').scrollTop = 0; [...$('list').children].forEach((li, i) => li.onclick = () => info(res[i].p));
+    const f = club?.friends.find(x => x.code === V.foe.code); $('retry').hidden = !f; $('retry').textContent = 'Revanche'; $('retry').onclick = () => { if (V.m !== undefined) { cfg().vr = V.rule; cfg().vm = V.m; } challenge(V.foe.code); };
+    $('again').hidden = true; $('back').textContent = 'Zu den Freunden';
+    G.show(res.map(x => medal(x.p, x.ok ? G.c.ok : G.c.no))); G.spin = true; look('w'); SND.end(m.win > 0 ? 1 : m.win < 0 ? .2 : .5);
+    pop($('endStage')); rise([$('sum'), ...[...$('list').children].slice(0, 9), $('acts')], 50, 24, 120); if (m.win > 0) setTimeout(() => confetti(), 350);
+  });
+}
+const give = () => { const V = run.vs; if (V.sure) { V.over = true; send({ op: 'leave', id: V.id }); run.clock?.cancel(); palScreen(); return; } V.sure = true; shake($('quit')); $('askSmall').textContent = 'Zum Aufgeben noch einmal tippen'; setTimeout(() => { V.sure = false; }, 3000); };
 
 // ---- Die Seite selbst lässt sich nicht zoomen, nur die Karte ----
 for (const t of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(t, e => e.preventDefault(), { passive: false });
@@ -608,7 +780,7 @@ function title() { const h = $('home').querySelector('h1'); h.textContent = 'His
 async function intro() {
   const h = title(), L = $('load'); home(); if (CALM) { L.hidden = true; if (stale) { stale = false; home(); } return; }
   const back = new Rewind($('rewind'), $('then'), ATLAS, ['gates', 'einstein', 'lincoln', 'napoleon', 'mozart', 'ludwig14', 'luther', 'dschingis', 'karlgross', 'nero', 'caesar', 'alexander', 'nofretete'].map(i => BY.get(i)).filter(p => p?.t !== undefined).map(p => ({ t: p.t, at: p.b })), G.c);
-  L.onclick = () => { back.stop = true; }; const ui = [$('coins'), $('cup'), $('info'), $('today'), $('regions'), ...$('modes').children]; ui.forEach(e => e.style.opacity = 0); $('homeStage').style.opacity = 0;
+  L.onclick = () => { back.stop = true; }; h.style.position = 'relative'; h.style.zIndex = 7; const ui = [$('coins'), $('friends'), $('info'), $('day'), $('regions'), ...$('modes').children]; ui.forEach(e => e.style.opacity = 0); $('homeStage').style.opacity = 0;
   const a = h.getBoundingClientRect(), wide = h.scrollWidth && Math.min(a.width, (() => { const r = document.createRange(); r.selectNodeContents(h); return r.getBoundingClientRect().width; })()), s = Math.min(2, (innerWidth - 56) / wide), big = `translate(${innerWidth / 2 - a.left - wide * s / 2}px,${innerHeight * .14 - a.top}px) scale(${s})`;
   h.style.transformOrigin = '0 0'; h.style.transform = big; move(h, [{ opacity: 0 }, { opacity: 1 }], 260);
   await back.run(1300); h.style.transform = '';
@@ -625,13 +797,15 @@ async function intro() {
   G = new Spiral(ATLAS); L = new Line(); L.pal = () => G.c; dress(); FX.onRun = on => { G.slow = on; if (!on) { G.pace = 0; G.ask(); } };
   // Laufende Runde überlebt ein Neuladen nach einem Update
   const hot = window.claude?.hot;
-  hot?.snapshot?.(() => run && shown === 'play' && !run.day ? { c: run.c, ms: run.ms, won: run.won, drill: run.drill, seed: run.seed, q: run.q.map(p => p.id), i: run.i + (run.done ? 1 : 0), res: run.res.map(r => [r.p.id, r.ok, r.t]) } : {});
+  hot?.snapshot?.(() => run && shown === 'play' && !run.day && !run.vs ? { c: run.c, ms: run.ms, won: run.won, drill: run.drill, seed: run.seed, q: run.q.map(p => p.id), i: run.i + (run.done ? 1 : 0), res: run.res.map(r => [r.p.id, r.ok, r.t]) } : {});
   const boot = d => {
     const q = d?.q?.map(i => BY.get(i)).filter(Boolean);
     if (q?.length && q.length === d.q.length && d.i < q.length) { $('load').hidden = true; for (const s of ['home', 'play']) $(s).hidden = s !== 'play'; shown = 'play'; title(); save.cfg = { ...save.cfg, ...d.c }; run = { c: { ...d.c }, ms: d.ms, won: d.won, drill: d.drill, seed: d.seed, q, i: d.i, res: d.res.map(([i, ok, t]) => ({ p: BY.get(i), ok, t })) }; L.mount($('playStage')); question(); } else intro();
   };
   await document.fonts?.load('900 30px Nunito').catch(() => {});
   hot?.ready ? hot.ready(boot) : boot(hot?.data); document.fonts?.ready.then(() => G.ask()); link().catch(() => {});
+  const code = new URLSearchParams(location.search).get('code'); if (/^\d{4}$/.test(code || '')) { history.replaceState(null, '', location.pathname); $('addCode').value = code; const go = () => $('load').hidden ? palScreen() : setTimeout(go, 200); go(); }
+  connect();
 })().catch(e => { console.error(e); $('loadText').textContent = 'Das Spiel konnte nicht geladen werden. Bitte die Seite neu öffnen.'; });
 // Offline-Modus nur in der eigenständigen Web-App
 if (top === self && 'serviceWorker' in navigator && /github\.io$|^localhost$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
