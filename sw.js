@@ -1,0 +1,10 @@
+// Daten, Bilder und Schrift kommen aus dem Speicher, der Programmcode zuerst aus dem Netz. Ohne Netz läuft alles aus dem Speicher.
+const V = 'historicle-67201acd', FILES = ["./", "style.css", "spiral.js", "line.js", "fx.js", "app.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "lib/nunito-latin.woff2", "lib/nunito-latin-ext.woff2", "img/atlas.webp?v=c8ba06e8", "img/e0.webp?v=c8ba06e8", "img/e1.webp?v=c8ba06e8", "img/e2.webp?v=c8ba06e8", "img/p0.webp?v=c8ba06e8", "img/p1.webp?v=c8ba06e8", "img/p10.webp?v=c8ba06e8", "img/p11.webp?v=c8ba06e8", "img/p2.webp?v=c8ba06e8", "img/p3.webp?v=c8ba06e8", "img/p4.webp?v=c8ba06e8", "img/p5.webp?v=c8ba06e8", "img/p6.webp?v=c8ba06e8", "img/p7.webp?v=c8ba06e8", "img/p8.webp?v=c8ba06e8", "img/p9.webp?v=c8ba06e8", "data.json?v=c8ba06e8", "cred.json?v=c8ba06e8"];
+addEventListener('install', e => { skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'no-cache' }))))); });
+addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('historicle-') && n !== V).map(n => caches.delete(n)))).then(() => clients.claim())));
+addEventListener('fetch', e => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  const fixed = /\.(json|webp|woff2|png)$/.test(new URL(e.request.url).pathname);
+  const net = () => fetch(e.request.url, { cache: fixed ? 'default' : 'no-cache' }).then(r => { if (r.ok) { const k = r.clone(); caches.open(V).then(c => c.put(e.request, k)); } return r; });
+  e.respondWith(caches.open(V).then(c => c.match(e.request, { ignoreSearch: !fixed })).then(hit => fixed && hit ? hit : net().catch(() => hit || Response.error())));
+});

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Historicle</title>
+<meta name="claude:search" content="Geschichts-Quiz auf Deutsch mit einer drehbaren Zeitspirale voller Porträts und einem Zeitstrahl zum Ziehen. Man wählt eine Epoche oder Deutschland und dann Personen erkennen, Jahre schätzen, geheime Person, Herrscher oder Ereignisse in drei Schwierigkeitsstufen. Dazu Tagesrätsel mit Serie, Album, Coins, Shop, Töne, Hell- und Dunkelmodus. Weiße Seite, dunkelrotes Zeitband, goldene Rahmen, gelbe Akzente, runde Formen.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Historicle">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1518" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-64.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script>try{const s=JSON.parse(localStorage.getItem('historicle1'))||{},d=document.documentElement.dataset,u=s.shop?.use||{};d.mode=s.cfg?.th||'auto';d.style=u.s||'klassisch';d.globe=u.g||'klassisch'}catch{}</script>
+
+</head>
+<body>
+<main id="home" class="screen">
+  <header><h1 aria-label="Historicle"></h1><button id="coins" class="purse"><i class="coin"></i><b></b></button><button id="cup" class="round" aria-label="Album"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.600-5-2-9-2v14c4 0 7 .4 9 2 2-1.600 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/></svg></button><button id="info" class="round" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M3 7h9M20 7h1M3 17h1M12 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
+  <div class="stage" id="homeStage"></div>
+  <div id="panel">
+    <div id="regions" role="group" aria-label="Epoche"></div>
+    <div id="modes" role="group" aria-label="Spielart"></div>
+  </div>
+</main>
+
+<main id="play" class="screen" hidden>
+  <div id="top">
+    <button id="quit" class="round" aria-label="Runde beenden"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div id="bar"><i></i></div><div id="num"></div><div id="purse" class="purse"><i class="coin"></i><b></b></div>
+  </div>
+  <div id="ask"><p id="askSmall"></p><h2 id="askBig"></h2></div>
+  <div id="pic"></div>
+  <div id="tips"></div>
+  <div id="typing">
+    <form id="form" autocomplete="off"><input id="guess" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button class="big" id="send">Prüfen</button></form>
+    <div id="sugg"></div>
+  </div>
+  <div id="tries"></div>
+  <div class="stage" id="playStage"></div>
+  <div id="dialer"><div><button class="round" data-n="-10" aria-label="10 Jahre früher">−10</button><button class="round" data-n="-1" aria-label="1 Jahr früher">−1</button><output id="year"></output><button class="round" data-n="1" aria-label="1 Jahr später">+1</button><button class="round" data-n="10" aria-label="10 Jahre später">+10</button></div><button class="big" id="fix">Festlegen</button></div>
+  <div id="opts"></div>
+  <div id="foot" aria-live="polite"><p id="msg"></p><button class="big" id="next">Weiter</button><div id="help"><button class="plain" id="tip"><span id="tipName"></span><span class="cost"><i class="coin"></i>10</span></button><button class="plain" id="giveup">Auflösen</button></div></div>
+</main>
+
+<main id="end" class="screen" hidden>
+  <div class="stage" id="endStage"><svg id="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="47" pathLength="100"/></svg></div>
+  <div id="sum"><h2 id="score"></h2><p id="scoreText"></p><div id="gain" hidden></div></div>
+  <ul id="list"></ul>
+  <div id="acts"><button class="big" id="retry"></button><div><button class="plain" id="again">Neue Runde</button><button class="plain" id="back">Zur Auswahl</button></div></div>
+</main>
+<main id="shop" class="screen" hidden>
+  <header><button id="shopBack" class="round" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h2>Shop</h2><div id="shopPurse" class="purse"><i class="coin"></i><b></b></div></header>
+  <div class="stage" id="shopStage"></div>
+  <div id="shelf">
+    <div class="seg" id="tabs" role="group" aria-label="Kategorie"></div>
+    <div id="goods"></div>
+    <button class="big" id="buy"></button>
+  </div>
+</main>
+<main id="album" class="screen" hidden>
+  <header><button id="albumBack" class="round" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><h2>Album</h2><span id="albumNum"></span></header>
+  <div class="seg" id="atabs" role="group" aria-label="Kategorie"></div>
+  <div id="cards" class="roll"></div>
+</main>
+<div id="sheet" hidden>
+  <div id="shade"></div>
+  <section role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <i id="grab"></i>
+    <h2 id="shTitle"></h2><p id="shSub"></p>
+    <div id="setup">
+      <div class="seg" id="kinds" role="group" aria-label="Art" hidden></div>
+      <div class="seg" id="diffs" role="group" aria-label="Schwierigkeit"></div>
+      <p id="desc"></p>
+      <div class="seg" id="lens" role="group" aria-label="Anzahl Fragen"></div>
+      <button class="big" id="start">Los geht’s</button>
+    </div>
+    <div id="facts" hidden><div id="infoPic"></div><p id="infoText"></p><button class="plain" id="infoClose">Schließen</button></div>
+    <div id="cred" hidden><div id="credList" class="roll"></div><button class="plain" id="credClose">Schließen</button></div>
+    <div id="about">
+      <div><b>Aussehen</b><div class="seg" id="theme" role="group" aria-label="Aussehen"></div></div>
+      <div><b>Töne</b><div class="seg" id="sound" role="group" aria-label="Töne"></div></div>
+      <div><b>Spielstand</b><p id="saveText"></p><div class="two"><button class="plain" id="backup">Sichern</button><button class="plain" id="restore">Laden</button></div><input id="file" type="file" hidden></div>
+      <p id="install"><b>Als App nutzen</b>Auf dem iPhone in Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Auf Android im Browser-Menü „App installieren“ wählen.</p>
+      <p><b>Coins</b>Je schwerer die Frage, desto mehr Coins: 1 bis 5 pro richtiger Antwort. Extra gibt es für Runden ohne Fehler, das Tagesrätsel und fällige Wiederholungen. Mit Tipp, nach mehreren Versuchen oder bei Fragen von heute gibt es weniger. Tippe im Menü auf deine Coins, um den Shop zu öffnen.</p>
+      <p><b>Jahreszahlen</b>Sehr alte Daten sind in der Forschung oft nur ungefähr bekannt. Sie stehen hier mit „um“ davor.</p>
+      <p><b>Quellen</b>Daten abgeglichen mit der deutschen Wikipedia, Bilder aus Wikimedia Commons. Schrift: Nunito.</p>
+      <button class="plain" id="credOpen">Bildnachweise</button>
+      <button class="plain" id="close">Schließen</button>
+    </div>
+  </section>
+</div>
+<div id="load"><canvas id="rewind"></canvas><strong id="then"></strong><p id="loadText" role="status"></p></div>
+<script src="spiral.js"></script>
+<script src="line.js"></script>
+<script src="fx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
